@@ -1,3 +1,5 @@
+> This is the original Rectangle guide, retained as upstream reference. For this fork, use the [NoiseOFF.tangle README](README.md) and [build instructions](docs/BUILD.md).
+
 [English](README.md) | 简体中文
 
 # Rectangle

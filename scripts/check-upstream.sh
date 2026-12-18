@@ -7,7 +7,7 @@ case "$(git remote get-url upstream)" in
   https://github.com/rxhanson/Rectangle.git|git@github.com:rxhanson/Rectangle.git) ;;
   *) printf '%s\n' 'upstream is not the expected Rectangle repository.' >&2; exit 1 ;;
 esac
-for ref in refs/heads/main refs/heads/tangle; do
+for ref in refs/heads/upstream-sync refs/heads/main; do
   git rev-parse --verify "$ref" >/dev/null
 done
 
@@ -21,15 +21,15 @@ fi
 
 git -c fetch.prune=false -c fetch.pruneTags=false fetch --no-tags --no-recurse-submodules --refmap= upstream refs/heads/main
 tip=$(git rev-parse --verify 'FETCH_HEAD^{commit}')
-main=refs/heads/main
-product=refs/heads/tangle
+mirror=refs/heads/upstream-sync
+product=refs/heads/main
 printf '\nUpstream main: %s\n' "$tip"
-printf '%s\n' 'Local main / upstream-only commit counts (left / right):'
-git rev-list --left-right --count "$main...$tip"
-if ! git merge-base --is-ancestor "$main" "$tip"; then
-  printf '%s\n' 'Local main is not a fast-forward candidate. Investigate; do not reset or force-push.' >&2
+printf '%s\n' 'Mirror / upstream-only commit counts (left / right):'
+git rev-list --left-right --count "$mirror...$tip"
+if ! git merge-base --is-ancestor "$mirror" "$tip"; then
+  printf '%s\n' 'upstream-sync is not a fast-forward candidate. Investigate; do not reset or force-push.' >&2
 fi
-printf '\n%s\n' 'Upstream commits not in tangle (latest 30):'
+printf '\n%s\n' 'Upstream commits not in product main (latest 30):'
 git --no-pager log --oneline -n 30 "$product..$tip"
 base=$(git merge-base "$product" "$tip")
 printf '\n%s\n' 'Upstream changes since the common ancestor:'

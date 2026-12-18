@@ -1,21 +1,23 @@
 # Build on macOS
 
-Follow Rectangle's [developer instructions](https://github.com/rxhanson/Rectangle/blob/v2.0.6/README.md#running-the-app-in-xcode-for-developers). The project uses Swift Package Manager for Sparkle and the upstream MASShortcut fork. Install a full Xcode with a compatible macOS SDK; Command Line Tools alone cannot run this build. Complete Xcode's first-launch setup before building.
+Use Xcode 27 with the macOS SDK. The verified local toolchain was Xcode 27.3. You do not need simulator runtimes, an additional toolchain or Xcode's optional language model. Set `DEVELOPER_DIR` only for the current shell.
 
-## Build the unchanged Rectangle baseline
+## Optional pristine upstream baseline
 
-Run from the repository root. Set `DEVELOPER_DIR` only for this shell; adjust its value if Xcode was installed elsewhere.
+Run from the fork root. Build Rectangle from its unmodified tag in a separate checkout, not from the fork's product branch. The baseline uses Rectangle's original dependencies, including Sparkle. Do not launch the baseline.
 
 ```sh
 export DEVELOPER_DIR=/Applications/Xcode.app/Contents/Developer
-xcodebuild -version
-xcrun --sdk macosx --show-sdk-version
-git diff --exit-code v2.0.6 -- Rectangle.xcodeproj Rectangle RectangleTests
-xcodebuild -project Rectangle.xcodeproj -scheme Rectangle -configuration Debug \
-  -derivedDataPath "$PWD/.build/baseline" CODE_SIGNING_ALLOWED=NO build
+product_root="$PWD"
+pristine="$(mktemp -d)"
+git worktree add --detach "$pristine/rectangle" v2.0.6
+git -C "$pristine/rectangle" diff --exit-code v2.0.6 -- Rectangle.xcodeproj Rectangle RectangleTests
+xcodebuild -project "$pristine/rectangle/Rectangle.xcodeproj" -scheme Rectangle \
+  -configuration Debug -derivedDataPath "$product_root/.build/baseline" \
+  CODE_SIGNING_ALLOWED=NO build
 ```
 
-The expected output is `.build/baseline/Build/Products/Debug/Rectangle.app`. This is a compile check, not a launch test. Do not launch the baseline as the fork.
+Expected output: `.build/baseline/Build/Products/Debug/Rectangle.app`.
 
 ## Build and verify the fork
 
@@ -31,7 +33,7 @@ codesign --verify --deep --strict "$app"
 /usr/libexec/PlistBuddy -c 'Print CFBundleIdentifier' "$app/Contents/Info.plist"
 ```
 
-This is a local ad-hoc signed build, not a distribution artifact. The bundle ID and settings domain are `pro.1off.noiseoff.tangle`; the URL scheme is `noiseoff-tangle`. The original Rectangle update channel and Sparkle integration are not present in the fork build. The checked-in MIT license and author notices apply unchanged.
+This is a local ad-hoc signed build, not a distribution artifact. The bundle ID and settings domain are `pro.1off.noiseoff.tangle`; the URL scheme is `noiseoff-tangle`. The fork uses the pinned MASShortcut dependency. It does not link Sparkle or use the Rectangle update channel. The checked-in MIT license and author notices apply unchanged.
 
 ## Functional checks
 
@@ -51,3 +53,8 @@ Run the shared scheme's XCTest target with the same project and package
 cache, a separate local derived-data directory, and the `test` action.
 The tests write temporary preference values; do not run them alongside
 manual preference or window-placement measurements.
+
+To verify local packaging, pass the signed Release app and a new output
+path to `scripts/package-dmg.sh`. The script stages only the app and
+checks the disk image. CI builds and tests these outputs without publishing
+a release or uploading the DMG.
