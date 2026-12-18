@@ -12,6 +12,8 @@ struct WelcomeView: View {
             Text("Welcome to NoiseOFF.tangle!")
                 .font(.largeTitle)
                 .bold()
+                .multilineTextAlignment(.center)
+                .fixedSize(horizontal: false, vertical: true)
             
             Text("Please select your default shortcuts and behavior")
                 .font(.body)
