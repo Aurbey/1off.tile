@@ -33,13 +33,13 @@ codesign --verify --deep --strict "$app"
 /usr/libexec/PlistBuddy -c 'Print CFBundleIdentifier' "$app/Contents/Info.plist"
 ```
 
-This is a local ad-hoc signed build, not a distribution artifact. The bundle ID and settings domain are `pro.1off.noiseoff.tangle`; the URL scheme is `noiseoff-tangle`. The fork uses the pinned MASShortcut dependency. It does not link Sparkle or use the Rectangle update channel. The checked-in MIT license and author notices apply unchanged.
+This is a local ad-hoc signed build, not a distribution artifact. Xcode compiles the layered `Rectangle/NoiseOFFAppIcon.icon` and generates the legacy icon. Product version and build come from the target settings; the Rectangle base version, source commit and compatibility build are maintained in `Rectangle/Info.plist`. The bundle ID and settings domain are `pro.1off.noiseoff.tangle`; the URL scheme is `noiseoff-tangle`. The fork uses the pinned MASShortcut dependency. It does not link Sparkle or use the Rectangle update channel. The checked-in MIT license and author notices apply unchanged.
 
 ## Functional checks
 
 Quit other window managers before testing and open only the verified fork bundle. Grant scoped Accessibility access to NoiseOFF.tangle in System Settings if available. Do not disable macOS protections or grant blanket protection override to test it. If a global tiling conflict prompt appears, dismiss it without changing system settings.
 
-On a disposable window, test a shortcut, halves, thirds, quarters and snapping by dragging. Reopen the app to verify that a temporary setting survives launch, then revert it. Record the observed results separately from build and signature checks.
+Check the app icon in Icon Composer and Finder, the template icon in the menu bar, and the five Settings tabs in both appearances. Confirm About shows the bundle version and provenance. On a disposable window, test a shortcut, halves, thirds, quarters and snapping by dragging. Reopen the app to verify that a temporary setting survives launch, then revert it. Record the observed results separately from build and signature checks.
 
 ## Release validation
 

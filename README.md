@@ -4,7 +4,7 @@ NoiseOFF.tangle is a macOS window manager forked from the open-source [Rectangle
 
 ## Build from source
 
-This repository is at the foundation stage. See [Build and validation](docs/BUILD.md) for the Xcode commands and local signing checks. This fork does not use Rectangle's installer, Homebrew cask or update channel.
+Version 0.0.1 is an internal development build. Settings → About shows the product version, Rectangle base and license. See [Build and validation](docs/BUILD.md) for the Xcode commands and local signing checks. This fork does not use Rectangle's installer, Homebrew cask or update channel.
 
 For the first run, quit other window managers and grant NoiseOFF.tangle access only to the apps you want it to move. Do not grant a blanket system protection override for testing.
 
