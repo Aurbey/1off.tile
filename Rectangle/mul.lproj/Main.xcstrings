@@ -2102,199 +2102,199 @@
       }
     },
     "4sb-4s-VLi.title" : {
-      "comment" : "Class = \"NSMenuItem\"; title = \"Quit Rectangle\"; ObjectID = \"4sb-4s-VLi\";",
+      "comment" : "Class = \"NSMenuItem\"; title = \"Quit NoiseOFF.tangle\"; ObjectID = \"4sb-4s-VLi\";",
       "extractionState" : "extracted_with_value",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
-            "state" : "translated",
-            "value" : "قم بإنهاء المستطيل"
+            "state" : "needs_review",
+            "value" : "قم بإنهاء NoiseOFF.tangle"
           }
         },
         "ca" : {
           "stringUnit" : {
-            "state" : "translated",
-            "value" : "Sortir de Rectangle"
+            "state" : "needs_review",
+            "value" : "Sortir de NoiseOFF.tangle"
           }
         },
         "ca-ES" : {
           "stringUnit" : {
-            "state" : "translated",
-            "value" : "Sortir de Rectangle"
+            "state" : "needs_review",
+            "value" : "Sortir de NoiseOFF.tangle"
           }
         },
         "cs" : {
           "stringUnit" : {
-            "state" : "translated",
-            "value" : "Ukončit Rectangle"
+            "state" : "needs_review",
+            "value" : "Ukončit NoiseOFF.tangle"
           }
         },
         "de" : {
           "stringUnit" : {
-            "state" : "translated",
-            "value" : "Rectangle beenden"
+            "state" : "needs_review",
+            "value" : "NoiseOFF.tangle beenden"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "new",
-            "value" : "Quit Rectangle"
+            "value" : "Quit NoiseOFF.tangle"
           }
         },
         "es" : {
           "stringUnit" : {
-            "state" : "translated",
-            "value" : "Salir de Rectangle"
+            "state" : "needs_review",
+            "value" : "Salir de NoiseOFF.tangle"
           }
         },
         "es-419" : {
           "stringUnit" : {
-            "state" : "translated",
-            "value" : "Salir de Rectangle"
+            "state" : "needs_review",
+            "value" : "Salir de NoiseOFF.tangle"
           }
         },
         "fa" : {
           "stringUnit" : {
-            "state" : "translated",
-            "value" : "خروج از Rectangle"
+            "state" : "needs_review",
+            "value" : "خروج از NoiseOFF.tangle"
           }
         },
         "fr" : {
           "stringUnit" : {
-            "state" : "translated",
-            "value" : "Quitter Rectangle"
+            "state" : "needs_review",
+            "value" : "Quitter NoiseOFF.tangle"
           }
         },
         "hi" : {
           "stringUnit" : {
-            "state" : "translated",
-            "value" : "Rectangle बंद करें"
+            "state" : "needs_review",
+            "value" : "NoiseOFF.tangle बंद करें"
           }
         },
         "id" : {
           "stringUnit" : {
-            "state" : "translated",
-            "value" : "Keluar Rectangle"
+            "state" : "needs_review",
+            "value" : "Keluar NoiseOFF.tangle"
           }
         },
         "it" : {
           "stringUnit" : {
-            "state" : "translated",
-            "value" : "Esci da Rectangle"
+            "state" : "needs_review",
+            "value" : "Esci da NoiseOFF.tangle"
           }
         },
         "ja" : {
           "stringUnit" : {
-            "state" : "translated",
-            "value" : "Rectangleを終了"
+            "state" : "needs_review",
+            "value" : "NoiseOFF.tangleを終了"
           }
         },
         "ko" : {
           "stringUnit" : {
-            "state" : "translated",
-            "value" : "Rectangle 종료"
+            "state" : "needs_review",
+            "value" : "NoiseOFF.tangle 종료"
           }
         },
         "lt" : {
           "stringUnit" : {
-            "state" : "translated",
-            "value" : "Išeiti iš Rectangle"
+            "state" : "needs_review",
+            "value" : "Išeiti iš NoiseOFF.tangle"
           }
         },
         "nb" : {
           "stringUnit" : {
-            "state" : "translated",
-            "value" : "Avslutt Rectangle"
+            "state" : "needs_review",
+            "value" : "Avslutt NoiseOFF.tangle"
           }
         },
         "nl" : {
           "stringUnit" : {
-            "state" : "translated",
-            "value" : "Rectangle stoppen"
+            "state" : "needs_review",
+            "value" : "NoiseOFF.tangle stoppen"
           }
         },
         "nn" : {
           "stringUnit" : {
-            "state" : "translated",
-            "value" : "Avslutt Rectangle"
+            "state" : "needs_review",
+            "value" : "Avslutt NoiseOFF.tangle"
           }
         },
         "pl" : {
           "stringUnit" : {
-            "state" : "translated",
-            "value" : "Wyjdź z Rectangle"
+            "state" : "needs_review",
+            "value" : "Wyjdź z NoiseOFF.tangle"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
-            "state" : "translated",
-            "value" : "Encerrar Rectangle"
+            "state" : "needs_review",
+            "value" : "Encerrar NoiseOFF.tangle"
           }
         },
         "pt-PT" : {
           "stringUnit" : {
-            "state" : "translated",
-            "value" : "Sair do Rectangle"
+            "state" : "needs_review",
+            "value" : "Sair do NoiseOFF.tangle"
           }
         },
         "ro" : {
           "stringUnit" : {
-            "state" : "translated",
-            "value" : "Închide Rectangle"
+            "state" : "needs_review",
+            "value" : "Închide NoiseOFF.tangle"
           }
         },
         "ru" : {
           "stringUnit" : {
-            "state" : "translated",
-            "value" : "Завершить Rectangle"
+            "state" : "needs_review",
+            "value" : "Завершить NoiseOFF.tangle"
           }
         },
         "sk" : {
           "stringUnit" : {
-            "state" : "translated",
-            "value" : "Ukončiť Rectangle"
+            "state" : "needs_review",
+            "value" : "Ukončiť NoiseOFF.tangle"
           }
         },
         "sv-SE" : {
           "stringUnit" : {
-            "state" : "translated",
-            "value" : "Avsluta Rectangle"
+            "state" : "needs_review",
+            "value" : "Avsluta NoiseOFF.tangle"
           }
         },
         "tr" : {
           "stringUnit" : {
-            "state" : "translated",
-            "value" : "Rectangle'dan Çık"
+            "state" : "needs_review",
+            "value" : "NoiseOFF.tangle'dan Çık"
           }
         },
         "uk" : {
           "stringUnit" : {
-            "state" : "translated",
-            "value" : "Завершити Rectangle"
+            "state" : "needs_review",
+            "value" : "Завершити NoiseOFF.tangle"
           }
         },
         "vi" : {
           "stringUnit" : {
-            "state" : "translated",
-            "value" : "Thoát Rectangle"
+            "state" : "needs_review",
+            "value" : "Thoát NoiseOFF.tangle"
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
-            "state" : "translated",
-            "value" : "退出 Rectangle"
+            "state" : "needs_review",
+            "value" : "退出 NoiseOFF.tangle"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
-            "state" : "translated",
-            "value" : "結束 Rectangle"
+            "state" : "needs_review",
+            "value" : "結束 NoiseOFF.tangle"
           }
         },
         "zh-Hant-HK" : {
           "stringUnit" : {
-            "state" : "translated",
-            "value" : "結束Rectangle"
+            "state" : "needs_review",
+            "value" : "結束NoiseOFF.tangle"
           }
         }
       }
@@ -3866,199 +3866,199 @@
       }
     },
     "A66-A4-cGD.title" : {
-      "comment" : "Class = \"NSMenuItem\"; title = \"Quit Rectangle\"; ObjectID = \"A66-A4-cGD\";",
+      "comment" : "Class = \"NSMenuItem\"; title = \"Quit NoiseOFF.tangle\"; ObjectID = \"A66-A4-cGD\";",
       "extractionState" : "extracted_with_value",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
-            "state" : "translated",
-            "value" : "قم بإنهاء المستطيل"
+            "state" : "needs_review",
+            "value" : "قم بإنهاء NoiseOFF.tangle"
           }
         },
         "ca" : {
           "stringUnit" : {
-            "state" : "translated",
-            "value" : "Sortir de Rectangle"
+            "state" : "needs_review",
+            "value" : "Sortir de NoiseOFF.tangle"
           }
         },
         "ca-ES" : {
           "stringUnit" : {
-            "state" : "translated",
-            "value" : "Sortir de Rectangle"
+            "state" : "needs_review",
+            "value" : "Sortir de NoiseOFF.tangle"
           }
         },
         "cs" : {
           "stringUnit" : {
-            "state" : "translated",
-            "value" : "Ukončit Rectangle"
+            "state" : "needs_review",
+            "value" : "Ukončit NoiseOFF.tangle"
           }
         },
         "de" : {
           "stringUnit" : {
-            "state" : "translated",
-            "value" : "Rectangle beenden"
+            "state" : "needs_review",
+            "value" : "NoiseOFF.tangle beenden"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "new",
-            "value" : "Quit Rectangle"
+            "value" : "Quit NoiseOFF.tangle"
           }
         },
         "es" : {
           "stringUnit" : {
-            "state" : "translated",
-            "value" : "Salir de Rectangle"
+            "state" : "needs_review",
+            "value" : "Salir de NoiseOFF.tangle"
           }
         },
         "es-419" : {
           "stringUnit" : {
-            "state" : "translated",
-            "value" : "Salir de Rectangle"
+            "state" : "needs_review",
+            "value" : "Salir de NoiseOFF.tangle"
           }
         },
         "fa" : {
           "stringUnit" : {
-            "state" : "translated",
-            "value" : "خروج از Rectangle"
+            "state" : "needs_review",
+            "value" : "خروج از NoiseOFF.tangle"
           }
         },
         "fr" : {
           "stringUnit" : {
-            "state" : "translated",
-            "value" : "Quitter Rectangle"
+            "state" : "needs_review",
+            "value" : "Quitter NoiseOFF.tangle"
           }
         },
         "hi" : {
           "stringUnit" : {
-            "state" : "translated",
-            "value" : "Rectangle बंद करें"
+            "state" : "needs_review",
+            "value" : "NoiseOFF.tangle बंद करें"
           }
         },
         "id" : {
           "stringUnit" : {
-            "state" : "translated",
-            "value" : "Keluar Rectangle"
+            "state" : "needs_review",
+            "value" : "Keluar NoiseOFF.tangle"
           }
         },
         "it" : {
           "stringUnit" : {
-            "state" : "translated",
-            "value" : "Esci da Rectangle"
+            "state" : "needs_review",
+            "value" : "Esci da NoiseOFF.tangle"
           }
         },
         "ja" : {
           "stringUnit" : {
-            "state" : "translated",
-            "value" : "Rectangleを終了"
+            "state" : "needs_review",
+            "value" : "NoiseOFF.tangleを終了"
           }
         },
         "ko" : {
           "stringUnit" : {
-            "state" : "translated",
-            "value" : "Rectangle 종료"
+            "state" : "needs_review",
+            "value" : "NoiseOFF.tangle 종료"
           }
         },
         "lt" : {
           "stringUnit" : {
-            "state" : "translated",
-            "value" : "Išeiti iš Rectangle"
+            "state" : "needs_review",
+            "value" : "Išeiti iš NoiseOFF.tangle"
           }
         },
         "nb" : {
           "stringUnit" : {
-            "state" : "translated",
-            "value" : "Avslutt Rectangle"
+            "state" : "needs_review",
+            "value" : "Avslutt NoiseOFF.tangle"
           }
         },
         "nl" : {
           "stringUnit" : {
-            "state" : "translated",
-            "value" : "Rectangle stoppen"
+            "state" : "needs_review",
+            "value" : "NoiseOFF.tangle stoppen"
           }
         },
         "nn" : {
           "stringUnit" : {
-            "state" : "translated",
-            "value" : "Avslutt Rectangle"
+            "state" : "needs_review",
+            "value" : "Avslutt NoiseOFF.tangle"
           }
         },
         "pl" : {
           "stringUnit" : {
-            "state" : "translated",
-            "value" : "Wyjdź z Rectangle"
+            "state" : "needs_review",
+            "value" : "Wyjdź z NoiseOFF.tangle"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
-            "state" : "translated",
-            "value" : "Encerrar Rectangle"
+            "state" : "needs_review",
+            "value" : "Encerrar NoiseOFF.tangle"
           }
         },
         "pt-PT" : {
           "stringUnit" : {
-            "state" : "translated",
-            "value" : "Sair do Rectangle"
+            "state" : "needs_review",
+            "value" : "Sair do NoiseOFF.tangle"
           }
         },
         "ro" : {
           "stringUnit" : {
-            "state" : "translated",
-            "value" : "Închide Rectangle"
+            "state" : "needs_review",
+            "value" : "Închide NoiseOFF.tangle"
           }
         },
         "ru" : {
           "stringUnit" : {
-            "state" : "translated",
-            "value" : "Завершить Rectangle"
+            "state" : "needs_review",
+            "value" : "Завершить NoiseOFF.tangle"
           }
         },
         "sk" : {
           "stringUnit" : {
-            "state" : "translated",
-            "value" : "Ukončiť Rectangle"
+            "state" : "needs_review",
+            "value" : "Ukončiť NoiseOFF.tangle"
           }
         },
         "sv-SE" : {
           "stringUnit" : {
-            "state" : "translated",
-            "value" : "Avsluta Rectangle"
+            "state" : "needs_review",
+            "value" : "Avsluta NoiseOFF.tangle"
           }
         },
         "tr" : {
           "stringUnit" : {
-            "state" : "translated",
-            "value" : "Rectangle'dan Çık"
+            "state" : "needs_review",
+            "value" : "NoiseOFF.tangle'dan Çık"
           }
         },
         "uk" : {
           "stringUnit" : {
-            "state" : "translated",
-            "value" : "Завершити Rectangle"
+            "state" : "needs_review",
+            "value" : "Завершити NoiseOFF.tangle"
           }
         },
         "vi" : {
           "stringUnit" : {
-            "state" : "translated",
-            "value" : "Thoát Rectangle"
+            "state" : "needs_review",
+            "value" : "Thoát NoiseOFF.tangle"
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
-            "state" : "translated",
-            "value" : "退出 Rectangle"
+            "state" : "needs_review",
+            "value" : "退出 NoiseOFF.tangle"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
-            "state" : "translated",
-            "value" : "結束 Rectangle"
+            "state" : "needs_review",
+            "value" : "結束 NoiseOFF.tangle"
           }
         },
         "zh-Hant-HK" : {
           "stringUnit" : {
-            "state" : "translated",
-            "value" : "結束Rectangle"
+            "state" : "needs_review",
+            "value" : "結束NoiseOFF.tangle"
           }
         }
       }
@@ -12307,7 +12307,7 @@
     },
     "HIK-3r-i7E.title" : {
       "comment" : "Class = \"NSMenuItem\"; title = \"Check for Updates…\"; ObjectID = \"HIK-3r-i7E\";",
-      "extractionState" : "extracted_with_value",
+      "extractionState" : "stale",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
@@ -29072,193 +29072,193 @@
       }
     },
     "yvN-PE-bxn.title" : {
-      "comment" : "Class = \"NSMenuItem\"; title = \"Quit Rectangle\"; ObjectID = \"yvN-PE-bxn\";",
+      "comment" : "Class = \"NSMenuItem\"; title = \"Quit NoiseOFF.tangle\"; ObjectID = \"yvN-PE-bxn\";",
       "extractionState" : "extracted_with_value",
       "localizations" : {
         "ca" : {
           "stringUnit" : {
-            "state" : "translated",
-            "value" : "Sortir de Rectangle"
+            "state" : "needs_review",
+            "value" : "Sortir de NoiseOFF.tangle"
           }
         },
         "ca-ES" : {
           "stringUnit" : {
-            "state" : "translated",
-            "value" : "Sortir de Rectangle"
+            "state" : "needs_review",
+            "value" : "Sortir de NoiseOFF.tangle"
           }
         },
         "cs" : {
           "stringUnit" : {
-            "state" : "translated",
-            "value" : "Ukončit Rectangle"
+            "state" : "needs_review",
+            "value" : "Ukončit NoiseOFF.tangle"
           }
         },
         "de" : {
           "stringUnit" : {
-            "state" : "translated",
-            "value" : "Rectangle beenden"
+            "state" : "needs_review",
+            "value" : "NoiseOFF.tangle beenden"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "new",
-            "value" : "Quit Rectangle"
+            "value" : "Quit NoiseOFF.tangle"
           }
         },
         "es" : {
           "stringUnit" : {
-            "state" : "translated",
-            "value" : "Salir de Rectangle"
+            "state" : "needs_review",
+            "value" : "Salir de NoiseOFF.tangle"
           }
         },
         "es-419" : {
           "stringUnit" : {
-            "state" : "translated",
-            "value" : "Salir de Rectangle"
+            "state" : "needs_review",
+            "value" : "Salir de NoiseOFF.tangle"
           }
         },
         "fa" : {
           "stringUnit" : {
-            "state" : "translated",
-            "value" : "خروج از Rectangle"
+            "state" : "needs_review",
+            "value" : "خروج از NoiseOFF.tangle"
           }
         },
         "fr" : {
           "stringUnit" : {
-            "state" : "translated",
-            "value" : "Quitter Rectangle"
+            "state" : "needs_review",
+            "value" : "Quitter NoiseOFF.tangle"
           }
         },
         "hi" : {
           "stringUnit" : {
-            "state" : "translated",
-            "value" : "Rectangle बंद करें"
+            "state" : "needs_review",
+            "value" : "NoiseOFF.tangle बंद करें"
           }
         },
         "id" : {
           "stringUnit" : {
-            "state" : "translated",
-            "value" : "Keluar Rectangle"
+            "state" : "needs_review",
+            "value" : "Keluar NoiseOFF.tangle"
           }
         },
         "it" : {
           "stringUnit" : {
-            "state" : "translated",
-            "value" : "Esci da Rectangle"
+            "state" : "needs_review",
+            "value" : "Esci da NoiseOFF.tangle"
           }
         },
         "ja" : {
           "stringUnit" : {
-            "state" : "translated",
-            "value" : "Rectangleを終了"
+            "state" : "needs_review",
+            "value" : "NoiseOFF.tangleを終了"
           }
         },
         "ko" : {
           "stringUnit" : {
-            "state" : "translated",
-            "value" : "Rectangle 종료"
+            "state" : "needs_review",
+            "value" : "NoiseOFF.tangle 종료"
           }
         },
         "lt" : {
           "stringUnit" : {
-            "state" : "translated",
-            "value" : "Išeiti iš Rectangle"
+            "state" : "needs_review",
+            "value" : "Išeiti iš NoiseOFF.tangle"
           }
         },
         "nb" : {
           "stringUnit" : {
-            "state" : "translated",
-            "value" : "Avslutt Rectangle"
+            "state" : "needs_review",
+            "value" : "Avslutt NoiseOFF.tangle"
           }
         },
         "nl" : {
           "stringUnit" : {
-            "state" : "translated",
-            "value" : "Rectangle stoppen"
+            "state" : "needs_review",
+            "value" : "NoiseOFF.tangle stoppen"
           }
         },
         "nn" : {
           "stringUnit" : {
-            "state" : "translated",
-            "value" : "Avslutt Rectangle"
+            "state" : "needs_review",
+            "value" : "Avslutt NoiseOFF.tangle"
           }
         },
         "pl" : {
           "stringUnit" : {
-            "state" : "translated",
+            "state" : "needs_review",
             "value" : "Wyjdź z Rectangle."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
-            "state" : "translated",
-            "value" : "Encerrar Rectangle"
+            "state" : "needs_review",
+            "value" : "Encerrar NoiseOFF.tangle"
           }
         },
         "pt-PT" : {
           "stringUnit" : {
-            "state" : "translated",
-            "value" : "Sair do Rectangle"
+            "state" : "needs_review",
+            "value" : "Sair do NoiseOFF.tangle"
           }
         },
         "ro" : {
           "stringUnit" : {
-            "state" : "translated",
-            "value" : "Închide Rectangle"
+            "state" : "needs_review",
+            "value" : "Închide NoiseOFF.tangle"
           }
         },
         "ru" : {
           "stringUnit" : {
-            "state" : "translated",
-            "value" : "Завершить Rectangle"
+            "state" : "needs_review",
+            "value" : "Завершить NoiseOFF.tangle"
           }
         },
         "sk" : {
           "stringUnit" : {
-            "state" : "translated",
-            "value" : "Ukončiť Rectangle"
+            "state" : "needs_review",
+            "value" : "Ukončiť NoiseOFF.tangle"
           }
         },
         "sv-SE" : {
           "stringUnit" : {
-            "state" : "translated",
-            "value" : "Avsluta Rectangle"
+            "state" : "needs_review",
+            "value" : "Avsluta NoiseOFF.tangle"
           }
         },
         "tr" : {
           "stringUnit" : {
-            "state" : "translated",
-            "value" : "Rectangle'dan Çık"
+            "state" : "needs_review",
+            "value" : "NoiseOFF.tangle'dan Çık"
           }
         },
         "uk" : {
           "stringUnit" : {
-            "state" : "translated",
-            "value" : "Завершити Rectangle"
+            "state" : "needs_review",
+            "value" : "Завершити NoiseOFF.tangle"
           }
         },
         "vi" : {
           "stringUnit" : {
-            "state" : "translated",
-            "value" : "Thoát Rectangle"
+            "state" : "needs_review",
+            "value" : "Thoát NoiseOFF.tangle"
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
-            "state" : "translated",
-            "value" : "退出 Rectangle"
+            "state" : "needs_review",
+            "value" : "退出 NoiseOFF.tangle"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
-            "state" : "translated",
-            "value" : "結束 Rectangle"
+            "state" : "needs_review",
+            "value" : "結束 NoiseOFF.tangle"
           }
         },
         "zh-Hant-HK" : {
           "stringUnit" : {
-            "state" : "translated",
-            "value" : "結束Rectangle"
+            "state" : "needs_review",
+            "value" : "結束NoiseOFF.tangle"
           }
         }
       }

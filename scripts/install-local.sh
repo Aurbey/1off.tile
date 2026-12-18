@@ -22,34 +22,29 @@ validate_app() {
     /usr/bin/codesign --verify --deep --strict -R "=identifier \"$bundle_id\"" "$1"
 }
 
-# Do not lock, quit or replace the installed app if compilation fails.
-xcodebuild -project Rectangle.xcodeproj -scheme Rectangle -configuration Release \
-    -destination 'generic/platform=macOS' -derivedDataPath "$derived" \
-    -clonedSourcePackagesDirPath "$packages" -disableAutomaticPackageResolution build
-built="$derived/Build/Products/Release/NoiseOFF.tangle.app"
-test -d "$built" && test ! -L "$built"
-
+# Hold the same lock from before Xcode touches the shared cache through rollback.
 lock=/Applications/.noiseoff-tangle-install.lock
 if ! mkdir "$lock"; then
-    printf '%s\n' 'Cannot acquire the installation lock in /Applications.' >&2
+    printf '%s\n' 'Cannot acquire the build and installation lock in /Applications.' >&2
     exit 1
 fi
 stage=
-backup_moved=0
-deployed=0
+ready=0
 success=0
 cleanup() {
     result=$?
     trap - 0
     if [ "$success" -eq 0 ] && [ -n "$stage" ]; then
-        if [ "$deployed" -eq 1 ]; then
+        # A same-volume rename consumes the candidate, even if a signal arrives
+        # just after mv and before the next shell command.
+        if [ "$ready" -eq 1 ] && [ ! -e "$stage/NoiseOFF.tangle.app" ]; then
             /usr/bin/xcrun swift "$stage/lifecycle.swift" quit "$bundle_id" "$destination" && \
                 mv "$destination" "$stage/rejected.app" || {
                 printf 'Unable to roll back automatically; previous files retained: %s\n' "$stage" >&2
                 rmdir "$lock"; exit 1
             }
         fi
-        if [ "$backup_moved" -eq 1 ]; then
+        if [ -d "$stage/previous.app" ]; then
             mv "$stage/previous.app" "$destination" || {
                 printf 'Previous app retained at %s/previous.app\n' "$stage" >&2
                 rmdir "$lock"; exit 1
@@ -63,10 +58,21 @@ cleanup() {
 }
 trap cleanup 0
 trap 'exit 1' HUP INT TERM
+
+# Failed builds never quit or replace the installed app.
+xcodebuild -project Rectangle.xcodeproj -scheme Rectangle -configuration Release \
+    -destination 'generic/platform=macOS' -derivedDataPath "$derived" \
+    -clonedSourcePackagesDirPath "$packages" -disableAutomaticPackageResolution build
+built="$derived/Build/Products/Release/NoiseOFF.tangle.app"
+test -d "$built" && test ! -L "$built"
 stage="$(mktemp -d /Applications/.noiseoff-stage.XXXXXXXX)"
 candidate="$stage/NoiseOFF.tangle.app"
 /usr/bin/ditto --noextattr --norsrc "$built" "$candidate"
 validate_app "$candidate" || { echo 'The staged application failed identity or signature verification.' >&2; exit 1; }
+cmp "$project/LICENSE" "$candidate/Contents/Resources/LICENSE" || {
+    echo 'The staged application is missing the exact repository license.' >&2
+    exit 1
+}
 
 if [ -e "$destination" ] || [ -L "$destination" ]; then
     validate_app "$destination" || { echo 'Refusing to replace an unexpected or invalid application.' >&2; exit 1; }
@@ -114,12 +120,11 @@ if mode == "quit" {
 SWIFT
 
 /usr/bin/xcrun swift "$stage/lifecycle.swift" quit "$bundle_id" "$destination"
+ready=1
 if [ -d "$destination" ]; then
     mv "$destination" "$stage/previous.app"
-    backup_moved=1
 fi
 mv "$candidate" "$destination"
-deployed=1
 validate_app "$destination"
 /usr/bin/open -a "$destination"
 /usr/bin/xcrun swift "$stage/lifecycle.swift" verify "$bundle_id" "$destination"
