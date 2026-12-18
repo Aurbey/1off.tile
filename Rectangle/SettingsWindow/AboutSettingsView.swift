@@ -7,13 +7,11 @@ struct AboutSettingsView: View {
     var body: some View {
         ScrollView {
             VStack(spacing: 16) {
-                if let icon = NSApp.applicationIconImage {
-                    Image(nsImage: icon)
-                        .resizable()
-                        .scaledToFit()
-                        .frame(width: 80, height: 80)
-                        .accessibilityHidden(true)
-                }
+                Image("AboutAppIcon")
+                    .resizable()
+                    .scaledToFit()
+                    .frame(width: 80, height: 80)
+                    .accessibilityHidden(true)
 
                 VStack(spacing: 4) {
                     Text("NoiseOFF.tangle")
