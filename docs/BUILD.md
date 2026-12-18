@@ -58,3 +58,13 @@ To verify local packaging, pass the signed Release app and a new output
 path to `scripts/package-dmg.sh`. The script stages only the app and
 checks the disk image. CI builds and tests these outputs without publishing
 a release or uploading the DMG.
+
+## Local installation for development
+
+Run `scripts/install-local.sh` as the logged-in user with write access to
+`/Applications`. It builds Release using the existing package and build caches,
+checks the staged bundle identity and signature, then requests a normal quit
+before updating `/Applications/NoiseOFF.tangle.app`. A failed build never touches
+the installed app. The script verifies the path of the launched instance and
+attempts rollback on an installation failure. App preferences are not changed by
+the installer. macOS may ask you to confirm scoped access after an update.
