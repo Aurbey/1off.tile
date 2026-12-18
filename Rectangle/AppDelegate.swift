@@ -83,7 +83,8 @@ class AppDelegate: NSObject, NSApplicationDelegate {
     }
     
     func checkVersion() {
-        let currentVersion = Bundle.main.infoDictionary?["CFBundleVersion"] as? String
+        // Rectangle migration thresholds and the default shortcut set use upstream build numbers.
+        let currentVersion = Bundle.main.object(forInfoDictionaryKey: "RectangleCompatibilityBuild") as? String
         if let lastVersion = Defaults.lastVersion.value,
            let intLastVersion = Int(lastVersion) {
             if intLastVersion < 46 {
@@ -252,18 +253,28 @@ class AppDelegate: NSObject, NSApplicationDelegate {
     }
     
     @IBAction func openPreferences(_ sender: Any) {
+        showSettings()
+    }
+
+    private func showSettings(selecting tab: SettingsTabViewController.Tab? = nil) {
         if settingsWindowController == nil {
+            if let tab {
+                SettingsTabViewController.currentTab = tab
+            }
             let controller = SettingsWindowController()
             controller.onClose = { [weak self] in self?.settingsWindowController = nil }
             settingsWindowController = controller
         }
         NSApp.activate(ignoringOtherApps: true)
         settingsWindowController?.showWindow(self)
+        if let tab, let controller = settingsWindowController?.contentViewController as? SettingsTabViewController,
+           controller.selectedTabViewItemIndex != tab.rawValue {
+            controller.selectedTabViewItemIndex = tab.rawValue
+        }
     }
-    
+
     @IBAction func showAbout(_ sender: Any) {
-        NSApp.activate(ignoringOtherApps: true)
-        NSApp.orderFrontStandardAboutPanel(sender)
+        showSettings(selecting: .about)
     }
     
     @IBAction func viewLogging(_ sender: Any) {

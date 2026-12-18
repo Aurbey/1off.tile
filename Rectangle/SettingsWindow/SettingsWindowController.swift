@@ -47,6 +47,7 @@ class SettingsTabViewController: NSTabViewController {
         case snapAreas
         case behavior
         case appSettings
+        case about
         
         var label: String {
             switch self {
@@ -54,21 +55,31 @@ class SettingsTabViewController: NSTabViewController {
             case .snapAreas:   return String(localized:"Snap Areas")
             case .behavior:    return String(localized:"Behavior")
             case .appSettings: return String(localized:"App Settings")
+            case .about:       return String(localized:"About")
             }
         }
         
-        var imageName: String {
+        var image: NSImage? {
             switch self {
-            case .shortcuts:   return "keyboardToolbarTemplate"
-            case .snapAreas:   return "snapAreaTemplate"
-            case .behavior:    return "toolbarSettingsTemplate"
-            case .appSettings: return "appSettingsTemplate"
+            case .shortcuts:   return NSImage(named: "keyboardToolbarTemplate")
+            case .snapAreas:   return NSImage(named: "snapAreaTemplate")
+            case .behavior:    return NSImage(named: "toolbarSettingsTemplate")
+            case .appSettings: return toolbarSymbol("slider.horizontal.3")
+            case .about:       return toolbarSymbol("info.circle")
             }
         }
-        
+
+        private func toolbarSymbol(_ name: String) -> NSImage? {
+            let image = NSImage(systemSymbolName: name, accessibilityDescription: nil)?
+                .withSymbolConfiguration(.init(pointSize: 20, weight: .regular))
+            image?.isTemplate = true
+            return image
+        }
+
         var defaultSize: NSSize? {
             switch self {
             case .shortcuts:   return NSSize(width: 500, height: 540)
+            case .about:       return NSSize(width: 500, height: 390)
             default: return nil
             }
         }
@@ -83,6 +94,8 @@ class SettingsTabViewController: NSTabViewController {
                 return BehaviorSettingsViewController()
             case .appSettings:
                 return AppSettingsViewController()
+            case .about:
+                return NSHostingController(rootView: AboutSettingsView())
             }
         }
         
@@ -99,7 +112,7 @@ class SettingsTabViewController: NSTabViewController {
         for tab in Tab.allCases {
             let item = NSTabViewItem(viewController: tab.makeViewController())
             item.label = tab.label
-            item.image = NSImage(imageLiteralResourceName: tab.imageName)
+            item.image = tab.image
             addTabViewItem(item)
         }
         selectedTabViewItemIndex = SettingsTabViewController.currentTab.rawValue

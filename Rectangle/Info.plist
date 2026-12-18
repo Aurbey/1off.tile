@@ -39,6 +39,12 @@
 	<string>Copyright © 2019-2026 Ryan Hanson. All rights reserved.</string>
 	<key>NSMainStoryboardFile</key>
 	<string>Main</string>
+	<key>UpstreamVersion</key>
+	<string>2.0.6</string>
+	<key>UpstreamCommit</key>
+	<string>17487258bad7609740eb78dab01061f93925570b</string>
+	<key>RectangleCompatibilityBuild</key>
+	<string>113</string>
 	<key>NSPrincipalClass</key>
 	<string>NSApplication</string>
 </dict>

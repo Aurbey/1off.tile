@@ -20,8 +20,6 @@ final class AppSettingsViewModel {
         }
     }
 
-     var versionString: String = ""
-
      var allowAnyShortcut: Bool {
         didSet {
             Defaults.allowAnyShortcut.enabled = allowAnyShortcut
@@ -34,10 +32,6 @@ final class AppSettingsViewModel {
         self.launchOnLogin = Defaults.launchOnLogin.enabled
         self.hideMenuBarIcon = Defaults.hideMenuBarIcon.enabled
         self.allowAnyShortcut = Defaults.allowAnyShortcut.enabled
-
-        let appVersion = Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? ""
-        let build = Bundle.main.object(forInfoDictionaryKey: "CFBundleVersion") as? String ?? ""
-        self.versionString = "v\(appVersion) (\(build))"
 
         setupObservers()
     }

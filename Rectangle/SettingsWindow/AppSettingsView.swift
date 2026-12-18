@@ -43,10 +43,6 @@ struct AppSettingsView: View {
             }
             
             Section {
-                LabeledContent("Version", value: viewModel.versionString)
-            }
-
-            Section {
                 Toggle("Remove keyboard shortcut restrictions", isOn: $viewModel.allowAnyShortcut)
             }
 
