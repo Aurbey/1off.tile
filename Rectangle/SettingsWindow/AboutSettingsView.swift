@@ -14,7 +14,7 @@ struct AboutSettingsView: View {
                     .accessibilityHidden(true)
 
                 VStack(spacing: 4) {
-                    Text("NoiseOFF.tangle")
+                    Text("1off.tile")
                         .font(.title2.bold())
                     if let version = metadata("CFBundleShortVersionString"), let build = metadata("CFBundleVersion") {
                         Text("Version \(version) (\(build))")
@@ -37,9 +37,9 @@ struct AboutSettingsView: View {
                 .foregroundStyle(.secondary)
 
                 HStack(spacing: 20) {
-                    Link("GitHub", destination: URL(string: "https://github.com/Aurbey/NoiseOFF.tangle")!)
+                    Link("GitHub", destination: URL(string: "https://github.com/Aurbey/1off.tile")!)
                     Link("Upstream", destination: URL(string: "https://github.com/rxhanson/Rectangle")!)
-                    Link("License", destination: URL(string: "https://github.com/Aurbey/NoiseOFF.tangle/blob/main/LICENSE")!)
+                    Link("License", destination: URL(string: "https://github.com/Aurbey/1off.tile/blob/main/LICENSE")!)
                 }
 
                 Text("Based on Rectangle by Ryan Hanson")

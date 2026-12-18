@@ -24,7 +24,7 @@
 /* Begin PBXFileReference section */
 		0A9C282A30D57FF5009912CF /* LICENSE */ = {isa = PBXFileReference; lastKnownFileType = text; path = LICENSE; sourceTree = "<group>"; };
 		9821405D22B3ED3600ABFB3F /* ServiceManagement.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = ServiceManagement.framework; path = System/Library/Frameworks/ServiceManagement.framework; sourceTree = SDKROOT; };
-		9824700922AF9B7D0037B409 /* NoiseOFF.tangle.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = NoiseOFF.tangle.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		9824700922AF9B7D0037B409 /* 1off.tile.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = 1off.tile.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		9824701B22AF9B7E0037B409 /* RectangleTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = RectangleTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
@@ -91,7 +91,7 @@
 		9824700A22AF9B7D0037B409 /* Products */ = {
 			isa = PBXGroup;
 			children = (
-				9824700922AF9B7D0037B409 /* NoiseOFF.tangle.app */,
+				9824700922AF9B7D0037B409 /* 1off.tile.app */,
 				9824701B22AF9B7E0037B409 /* RectangleTests.xctest */,
 			);
 			name = Products;
@@ -120,7 +120,7 @@
 				9877B63929C8AC0E00F02D74 /* MASShortcut */,
 			);
 			productName = Rectangle;
-			productReference = 9824700922AF9B7D0037B409 /* NoiseOFF.tangle.app */;
+			productReference = 9824700922AF9B7D0037B409 /* 1off.tile.app */;
 			productType = "com.apple.product-type.application";
 		};
 		9824701A22AF9B7E0037B409 /* RectangleTests */ = {
@@ -180,38 +180,6 @@
 			knownRegions = (
 				en,
 				Base,
-				es,
-				fr,
-				de,
-				ru,
-				"pt-BR",
-				"pt-PT",
-				it,
-				pl,
-				nl,
-				"es-419",
-				ja,
-				"zh-Hans",
-				"zh-Hant",
-				ko,
-				"zh-Hant-HK",
-				"sv-SE",
-				ro,
-				id,
-				cs,
-				sk,
-				ca,
-				tr,
-				"ca-ES",
-				uk,
-				vi,
-				lt,
-				ar,
-				nb,
-				nn,
-				"en-GB",
-				fa,
-				hi,
 			);
 			mainGroup = 9824700022AF9B7D0037B409;
 			packageReferences = (
@@ -313,6 +281,7 @@
 				ENABLE_STRICT_OBJC_MSGSEND = YES;
 				ENABLE_TESTABILITY = YES;
 				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				CONFIGURATION_BUILD_DIR = "$(SRCROOT)/.build.noindex/Build/Products/$(CONFIGURATION)";
 				GCC_C_LANGUAGE_STANDARD = gnu11;
 				GCC_DYNAMIC_NO_PIC = NO;
 				GCC_NO_COMMON_BLOCKS = YES;
@@ -382,6 +351,7 @@
 				ENABLE_NS_ASSERTIONS = NO;
 				ENABLE_STRICT_OBJC_MSGSEND = YES;
 				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				CONFIGURATION_BUILD_DIR = "$(SRCROOT)/.build.noindex/Build/Products/$(CONFIGURATION)";
 				GCC_C_LANGUAGE_STANDARD = gnu11;
 				GCC_NO_COMMON_BLOCKS = YES;
 				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
@@ -405,7 +375,7 @@
 		9824702522AF9B7E0037B409 /* Debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
-				ASSETCATALOG_COMPILER_APPICON_NAME = NoiseOFFAppIcon;
+				ASSETCATALOG_COMPILER_APPICON_NAME = TileAppIcon;
 				ASSETCATALOG_COMPILER_INCLUDE_ALL_APPICON_ASSETS = YES;
 				ASSETCATALOG_OTHER_FLAGS = "--enable-icon-stack-fallback-generation=disabled";
 				CLANG_ENABLE_MODULES = YES;
@@ -424,10 +394,10 @@
 				);
 				MACOSX_DEPLOYMENT_TARGET = "$(RECOMMENDED_MACOSX_DEPLOYMENT_TARGET)";
 				MARKETING_VERSION = 0.0.1;
-				PRODUCT_BUNDLE_IDENTIFIER = pro.1off.noiseoff.tangle;
+				PRODUCT_BUNDLE_IDENTIFIER = pro.1off.tile;
 				PRODUCT_MODULE_NAME = Rectangle;
-				PRODUCT_NAME = NoiseOFF.tangle;
-				PRODUCT_URL_SCHEME = noiseoff-tangle;
+				PRODUCT_NAME = 1off.tile;
+				PRODUCT_URL_SCHEME = "oneoff-tile";
 				PROVISIONING_PROFILE_SPECIFIER = "";
 				SWIFT_EMIT_LOC_STRINGS = YES;
 				SWIFT_OBJC_BRIDGING_HEADER = "Rectangle/Rectangle-Bridging-Header.h";
@@ -439,7 +409,7 @@
 		9824702622AF9B7E0037B409 /* Release */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
-				ASSETCATALOG_COMPILER_APPICON_NAME = NoiseOFFAppIcon;
+				ASSETCATALOG_COMPILER_APPICON_NAME = TileAppIcon;
 				ASSETCATALOG_COMPILER_INCLUDE_ALL_APPICON_ASSETS = YES;
 				ASSETCATALOG_OTHER_FLAGS = "--enable-icon-stack-fallback-generation=disabled";
 				CLANG_ENABLE_MODULES = YES;
@@ -458,10 +428,10 @@
 				);
 				MACOSX_DEPLOYMENT_TARGET = "$(RECOMMENDED_MACOSX_DEPLOYMENT_TARGET)";
 				MARKETING_VERSION = 0.0.1;
-				PRODUCT_BUNDLE_IDENTIFIER = pro.1off.noiseoff.tangle;
+				PRODUCT_BUNDLE_IDENTIFIER = pro.1off.tile;
 				PRODUCT_MODULE_NAME = Rectangle;
-				PRODUCT_NAME = NoiseOFF.tangle;
-				PRODUCT_URL_SCHEME = noiseoff-tangle;
+				PRODUCT_NAME = 1off.tile;
+				PRODUCT_URL_SCHEME = "oneoff-tile";
 				PROVISIONING_PROFILE_SPECIFIER = "";
 				SWIFT_EMIT_LOC_STRINGS = YES;
 				SWIFT_OBJC_BRIDGING_HEADER = "Rectangle/Rectangle-Bridging-Header.h";
@@ -485,11 +455,11 @@
 					"@loader_path/../Frameworks",
 				);
 				MACOSX_DEPLOYMENT_TARGET = "$(RECOMMENDED_MACOSX_DEPLOYMENT_TARGET)";
-				PRODUCT_BUNDLE_IDENTIFIER = pro.1off.noiseoff.tangle.tests;
+				PRODUCT_BUNDLE_IDENTIFIER = pro.1off.tile.tests;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				PROVISIONING_PROFILE_SPECIFIER = "";
 				SWIFT_VERSION = 5.0;
-				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/NoiseOFF.tangle.TestHost.app/Contents/MacOS/NoiseOFF.tangle.TestHost";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/1off.tile.TestHost.app/Contents/MacOS/1off.tile.TestHost";
 			};
 			name = Debug;
 		};
@@ -509,11 +479,11 @@
 					"@loader_path/../Frameworks",
 				);
 				MACOSX_DEPLOYMENT_TARGET = "$(RECOMMENDED_MACOSX_DEPLOYMENT_TARGET)";
-				PRODUCT_BUNDLE_IDENTIFIER = pro.1off.noiseoff.tangle.tests;
+				PRODUCT_BUNDLE_IDENTIFIER = pro.1off.tile.tests;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				PROVISIONING_PROFILE_SPECIFIER = "";
 				SWIFT_VERSION = 5.0;
-				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/NoiseOFF.tangle.TestHost.app/Contents/MacOS/NoiseOFF.tangle.TestHost";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/1off.tile.TestHost.app/Contents/MacOS/1off.tile.TestHost";
 			};
 			name = Release;
 		};
@@ -559,6 +529,7 @@
 				ENABLE_STRICT_OBJC_MSGSEND = YES;
 				ENABLE_TESTABILITY = YES;
 				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				CONFIGURATION_BUILD_DIR = "$(SRCROOT)/.build.noindex/Build/Products/$(CONFIGURATION)";
 				GCC_C_LANGUAGE_STANDARD = gnu11;
 				GCC_DYNAMIC_NO_PIC = NO;
 				GCC_NO_COMMON_BLOCKS = YES;
@@ -589,7 +560,7 @@
 		A0846EFD2AB2444293D10102 /* Test */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
-				ASSETCATALOG_COMPILER_APPICON_NAME = NoiseOFFAppIcon;
+				ASSETCATALOG_COMPILER_APPICON_NAME = TileAppIcon;
 				ASSETCATALOG_COMPILER_INCLUDE_ALL_APPICON_ASSETS = YES;
 				ASSETCATALOG_OTHER_FLAGS = "--enable-icon-stack-fallback-generation=disabled";
 				CLANG_ENABLE_MODULES = YES;
@@ -608,12 +579,12 @@
 				);
 				MACOSX_DEPLOYMENT_TARGET = "$(RECOMMENDED_MACOSX_DEPLOYMENT_TARGET)";
 				MARKETING_VERSION = 0.0.1;
-				PRODUCT_BUNDLE_IDENTIFIER = pro.1off.noiseoff.tangle.test-host;
+				PRODUCT_BUNDLE_IDENTIFIER = "pro.1off.tile.test-host";
 				PRODUCT_MODULE_NAME = Rectangle;
-				PRODUCT_NAME = NoiseOFF.tangle.TestHost;
-				PRODUCT_URL_SCHEME = noiseoff-tangle-test;
-				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "$(inherited) NOISEOFF_TEST_HOST";
+				PRODUCT_NAME = 1off.tile.TestHost;
+				PRODUCT_URL_SCHEME = "oneoff-tile-test";
 				PROVISIONING_PROFILE_SPECIFIER = "";
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "$(inherited) TILE_TEST_HOST";
 				SWIFT_EMIT_LOC_STRINGS = YES;
 				SWIFT_OBJC_BRIDGING_HEADER = "Rectangle/Rectangle-Bridging-Header.h";
 				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
@@ -637,11 +608,11 @@
 					"@loader_path/../Frameworks",
 				);
 				MACOSX_DEPLOYMENT_TARGET = "$(RECOMMENDED_MACOSX_DEPLOYMENT_TARGET)";
-				PRODUCT_BUNDLE_IDENTIFIER = pro.1off.noiseoff.tangle.tests;
+				PRODUCT_BUNDLE_IDENTIFIER = pro.1off.tile.tests;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				PROVISIONING_PROFILE_SPECIFIER = "";
 				SWIFT_VERSION = 5.0;
-				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/NoiseOFF.tangle.TestHost.app/Contents/MacOS/NoiseOFF.tangle.TestHost";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/1off.tile.TestHost.app/Contents/MacOS/1off.tile.TestHost";
 			};
 			name = Test;
 		};

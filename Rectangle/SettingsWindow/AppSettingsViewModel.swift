@@ -75,7 +75,7 @@ final class AppSettingsViewModel {
         Notification.Name.windowSnapping.post(object: false)
         let savePanel = NSSavePanel()
         savePanel.allowedContentTypes = [.json]
-        savePanel.nameFieldStringValue = "NoiseOFF.tangleConfig"
+        savePanel.nameFieldStringValue = "1off.tileConfig"
         
         if savePanel.runModal() == .OK, let url = savePanel.url {
             do {

@@ -27,6 +27,7 @@ class AppDelegate: NSObject, NSApplicationDelegate {
     private var additionalSizeMenuItems: [NSMenuItem] = []
     private var dynamicMenuItemCount: Int = 0
 
+    @IBOutlet weak var productHelpMenu: NSMenu!
     @IBOutlet weak var mainStatusMenu: NSMenu!
     @IBOutlet weak var unauthorizedMenu: NSMenu!
     @IBOutlet weak var ignoreMenuItem: NSMenuItem!
@@ -38,7 +39,8 @@ class AppDelegate: NSObject, NSApplicationDelegate {
     }
     
     func applicationDidFinishLaunching(_ aNotification: Notification) {
-        #if !NOISEOFF_TEST_HOST
+        configureHelpMenus()
+        #if !TILE_TEST_HOST
         Defaults.loadFromSupportDir()
         migrateShowEighthsInMenu()
 
@@ -167,7 +169,7 @@ class AppDelegate: NSObject, NSApplicationDelegate {
         for app in runningApps {
             guard let bundleId = app.bundleIdentifier else { continue }
             if let conflictingAppName = conflictingAppsIds[bundleId] {
-                AlertUtil.oneButtonAlert(question: "Potential window manager conflict: \(conflictingAppName)", text: "Since \(conflictingAppName) might have some overlapping behavior with NoiseOFF.tangle, it's recommended that you either disable or quit \(conflictingAppName).")
+                AlertUtil.oneButtonAlert(question: "Potential window manager conflict: \(conflictingAppName)", text: "Since \(conflictingAppName) might have some overlapping behavior with 1off.tile, it's recommended that you either disable or quit \(conflictingAppName).")
                 break
             }
         }
@@ -221,7 +223,7 @@ class AppDelegate: NSObject, NSApplicationDelegate {
         let displayNameString = displayNames.joined(separator: "\n")
         
         if !problemBundles.isEmpty {
-            AlertUtil.oneButtonAlert(question: "Known issues with installed applications", text: "\(displayNameString)\n\nThese applications have issues with the drag to screen edge to snap functionality in NoiseOFF.tangle.\n\nYou can either ignore the applications using the menu item in NoiseOFF.tangle, or disable drag to screen edge snapping in NoiseOFF.tangle settings.")
+            AlertUtil.oneButtonAlert(question: "Known issues with installed applications", text: "\(displayNameString)\n\nThese applications have issues with the drag to screen edge to snap functionality in 1off.tile.\n\nYou can either ignore the applications using the menu item in 1off.tile, or disable drag to screen edge snapping in 1off.tile settings.")
             Defaults.notifiedOfProblemApps.enabled = true
         }
     }
@@ -273,6 +275,60 @@ class AppDelegate: NSObject, NSApplicationDelegate {
            controller.selectedTabViewItemIndex != tab.rawValue {
             controller.selectedTabViewItemIndex = tab.rawValue
         }
+    }
+
+    var openHelpURL: (URL) -> Void = { NSWorkspace.shared.open($0) }
+    lazy var showHelpTab: (SettingsTabViewController.Tab) -> Void = { [weak self] tab in
+        self?.showSettings(selecting: tab)
+    }
+
+    private func configureHelpMenus() {
+        let actions = [
+            (String(localized: "Keyboard Shortcuts"), #selector(showKeyboardShortcuts)),
+            (String(localized: "Report a Bug…"), #selector(reportBug)),
+            (String(localized: "Request a Feature…"), #selector(requestFeature)),
+            (String(localized: "GitHub Repository"), #selector(openRepository))
+        ]
+        for (title, action) in actions {
+            productHelpMenu.addItem(withTitle: title, action: action, keyEquivalent: "").target = self
+        }
+
+        // The menu bar utility also needs Help while Accessibility is pending.
+        for menu in [mainStatusMenu!, unauthorizedMenu!] {
+            let item = NSMenuItem(title: String(localized: "Help"), action: nil, keyEquivalent: "")
+            let submenu = NSMenu(title: item.title)
+            for entry in productHelpMenu.items where entry.target === self {
+                submenu.addItem(withTitle: entry.title, action: entry.action, keyEquivalent: "").target = self
+            }
+            item.submenu = submenu
+            menu.insertItem(item, at: menu.numberOfItems - 1)
+        }
+    }
+
+    private func openProjectPage(_ path: String) {
+        if let url = URL(string: "https://github.com/Aurbey/1off.tile" + path) {
+            openHelpURL(url)
+        }
+    }
+
+    @IBAction func openProductHelp(_ sender: Any) {
+        openProjectPage("#help")
+    }
+
+    @objc private func showKeyboardShortcuts(_ sender: Any) {
+        showHelpTab(.shortcuts)
+    }
+
+    @objc private func reportBug(_ sender: Any) {
+        openProjectPage("/issues/new?template=bug_report.md")
+    }
+
+    @objc private func requestFeature(_ sender: Any) {
+        openProjectPage("/issues/new?template=feature_request.md")
+    }
+
+    @objc private func openRepository(_ sender: Any) {
+        openProjectPage("")
     }
 
     @IBAction func showAbout(_ sender: Any) {
@@ -494,26 +550,26 @@ extension AppDelegate {
     private func addTodoModeMenuItems(startingIndex: Int) {
         var menuIndex = startingIndex
 
-        let todoModeItemTitle = String(localized: "Enable Todo Mode")
+        let todoModeItemTitle = String(localized: "Enable Pin Mode")
         let todoModeMenuItem = NSMenuItem(title: todoModeItemTitle, action: #selector(toggleTodoMode), keyEquivalent: "")
         todoModeMenuItem.tag = TodoItem.mode.tag
         todoModeMenuItem.target = self
         mainStatusMenu.insertItem(todoModeMenuItem, at: menuIndex)
         menuIndex += 1
 
-        let todoAppItemTitle = String(localized: "Use frontmost.app as Todo App")
+        let todoAppItemTitle = String(localized: "Use frontmost.app as Pinned App")
         let todoAppMenuItem = NSMenuItem(title: todoAppItemTitle, action: #selector(setTodoApp), keyEquivalent: "")
         todoAppMenuItem.tag = TodoItem.app.tag
         mainStatusMenu.insertItem(todoAppMenuItem, at: menuIndex)
         menuIndex += 1
 
-        let todoWindowItemTitle = String(localized: "Use as Todo Window")
+        let todoWindowItemTitle = String(localized: "Use as Pinned Window")
         let todoWindowMenuItem = NSMenuItem(title: todoWindowItemTitle, action: #selector(setTodoWindow), keyEquivalent: "")
         todoWindowMenuItem.tag = TodoItem.window.tag
         mainStatusMenu.insertItem(todoWindowMenuItem, at: menuIndex)
         menuIndex += 1
         
-        let todoReflowItemTitle = String(localized: "Reflow Todo")
+        let todoReflowItemTitle = String(localized: "Reflow Pinned App")
         let todoReflowItem = NSMenuItem(title: todoReflowItemTitle, action: #selector(todoReflow), keyEquivalent: "")
         todoReflowItem.tag = TodoItem.reflow.tag
         mainStatusMenu.insertItem(todoReflowItem, at: menuIndex)
@@ -564,7 +620,7 @@ extension AppDelegate {
         }
 
         if let frontAppName = ApplicationToggle.frontAppName {
-            let appString = String(localized: "Use frontmost.app as Todo App")
+            let appString = String(localized: "Use frontmost.app as Pinned App")
             todoAppMenuItem.title = appString.replacingOccurrences(
                 of: "frontmost.app", with: frontAppName)
             todoAppMenuItem.isEnabled = !applicationToggle.todoAppIsActive()
@@ -633,8 +689,8 @@ extension AppDelegate {
                 }
                 let alert = NSAlert()
                 alert.alertStyle = .warning
-                alert.messageText = String(localized: "Allow NoiseOFF.tangle URL action?")
-                alert.informativeText = String(localized: "An external source asked NoiseOFF.tangle to perform \"\(action)\" on app bundle id \"\(bundleId)\". Allow?")
+                alert.messageText = String(localized: "Allow 1off.tile URL action?")
+                alert.informativeText = String(localized: "An external source asked 1off.tile to perform \"\(action)\" on app bundle id \"\(bundleId)\". Allow?")
                 alert.addButton(withTitle: String(localized: "Allow"))
                 alert.addButton(withTitle: String(localized: "Cancel"))
                 NSApp.activate(ignoringOtherApps: true)
@@ -644,7 +700,7 @@ extension AppDelegate {
             for url in urls {
                 guard
                     let components = URLComponents(url: url, resolvingAgainstBaseURL: true),
-                    components.scheme?.lowercased() == "noiseoff-tangle",
+                    components.scheme?.lowercased() == "oneoff-tile",
                     components.path.isEmpty
                 else {
                     continue

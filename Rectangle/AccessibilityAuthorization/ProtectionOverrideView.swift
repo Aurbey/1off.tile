@@ -64,7 +64,7 @@ struct ProtectionOverrideView: View {
     
     private static var content: some View {
         VStack(spacing: 16) {
-            Text("Authorize Rectangle")
+            Text("Authorize 1off.tile")
                 .font(.system(size: 20, weight: .semibold))
             
             if let appIcon = NSApp.applicationIconImage {
@@ -75,7 +75,7 @@ struct ProtectionOverrideView: View {
                     .cornerRadius(12)
             }
             
-            Text("Rectangle needs your permission to move and resize the windows of your other apps.")
+            Text("1off.tile needs your permission to move and resize the windows of your other apps.")
                 .font(.system(size: 13, weight: .regular))
                 .foregroundColor(.secondary)
                 .fixedSize(horizontal: false, vertical: true)
@@ -127,7 +127,7 @@ struct ProtectionOverrideView: View {
 private struct AccessibilityUsageView: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 10) {
-            Text("What Rectangle does with this access")
+            Text("What 1off.tile does with this access")
                 .font(.system(size: 12, weight: .semibold))
 
             UsageRow(symbol: "macwindow.on.rectangle",
@@ -139,7 +139,7 @@ private struct AccessibilityUsageView: View {
 
             Divider()
 
-            Text("What Rectangle doesn't do")
+            Text("What 1off.tile doesn't do")
                 .font(.system(size: 12, weight: .semibold))
 
             UsageRow(symbol: "xmark.circle",
@@ -147,7 +147,7 @@ private struct AccessibilityUsageView: View {
             UsageRow(symbol: "xmark.circle",
                      text: String(localized: "It doesn't collect your data or send it anywhere."))
 
-            Text("Rectangle is open source, so anyone can check this.")
+            Text("1off.tile is open source, so anyone can check this.")
                 .font(.system(size: 11))
                 .foregroundColor(.secondary)
                 .fixedSize(horizontal: false, vertical: true)
@@ -161,14 +161,14 @@ private struct AccessibilityUsageView: View {
 private struct ProtectionOverrideStepsView: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 10) {
-            Text("macOS shows a strong warning for every app that asks for this permission. It lists everything such an app could do, not what Rectangle does.")
+            Text("Review the access macOS offers before granting permission.")
                 .font(.system(size: 12))
                 .foregroundColor(.secondary)
                 .fixedSize(horizontal: false, vertical: true)
 
-            StepRow(number: 1, text: String(localized: "In System Settings, go to Privacy & Security → System & App Protection Override, click +, and choose Rectangle from the menu. If it isn't there, find it in your Applications folder."))
-            StepRow(number: 2, text: String(localized: "Click “Override System Protections”. Rectangle needs to work with the windows of all your apps, so “Choose Apps” isn't enough."))
-            StepRow(number: 3, text: String(localized: "Click OK on each of the five items, then click “Allow System & App Protection Override”."))
+            StepRow(number: 1, text: String(localized: "Open Privacy & Security in System Settings and select 1off.tile in the access panel shown by macOS."))
+            StepRow(number: 2, text: String(localized: "If Choose Apps is available, select only the apps whose windows you want to manage."))
+            StepRow(number: 3, text: String(localized: "If macOS also offers broader access, review its scope first. You can leave it off."))
         }
         .frame(maxWidth: .infinity, alignment: .leading)
     }

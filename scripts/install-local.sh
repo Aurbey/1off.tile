@@ -2,28 +2,28 @@
 set -eu
 
 if [ "$#" -ne 0 ]; then
-    printf '%s\n' 'Usage: scripts/install-local.sh (builds and updates /Applications/NoiseOFF.tangle.app)' >&2
+    printf '%s\n' 'Usage: scripts/install-local.sh (builds and updates /Applications/1off.tile.app)' >&2
     exit 2
 fi
 
 cd "$(dirname "$0")/.."
 project="$(pwd -P)"
-derived="$project/.build/phase1"
+derived="$project/.build.noindex"
 packages="$project/.build/SourcePackages"
-destination=/Applications/NoiseOFF.tangle.app
-bundle_id=pro.1off.noiseoff.tangle
+destination=/Applications/1off.tile.app
+bundle_id=pro.1off.tile
 : "${DEVELOPER_DIR:=/Applications/Xcode.app/Contents/Developer}"
 export DEVELOPER_DIR
 
 validate_app() {
     test -d "$1" && test ! -L "$1" &&
     test "$(/usr/libexec/PlistBuddy -c 'Print CFBundleIdentifier' "$1/Contents/Info.plist")" = "$bundle_id" &&
-    test -x "$1/Contents/MacOS/NoiseOFF.tangle" &&
+    test -x "$1/Contents/MacOS/1off.tile" &&
     /usr/bin/codesign --verify --deep --strict -R "=identifier \"$bundle_id\"" "$1"
 }
 
 # Hold the same lock from before Xcode touches the shared cache through rollback.
-lock=/Applications/.noiseoff-tangle-install.lock
+lock=/Applications/.oneoff-tile-install.lock
 if ! mkdir "$lock"; then
     printf '%s\n' 'Cannot acquire the build and installation lock in /Applications.' >&2
     exit 1
@@ -37,7 +37,7 @@ cleanup() {
     if [ "$success" -eq 0 ] && [ -n "$stage" ]; then
         # A same-volume rename consumes the candidate, even if a signal arrives
         # just after mv and before the next shell command.
-        if [ "$ready" -eq 1 ] && [ ! -e "$stage/NoiseOFF.tangle.app" ]; then
+        if [ "$ready" -eq 1 ] && [ ! -e "$stage/1off.tile.app" ]; then
             /usr/bin/xcrun swift "$stage/lifecycle.swift" quit "$bundle_id" "$destination" && \
                 mv "$destination" "$stage/rejected.app" || {
                 printf 'Unable to roll back automatically; previous files retained: %s\n' "$stage" >&2
@@ -62,12 +62,14 @@ trap 'exit 1' HUP INT TERM
 # Failed builds never quit or replace the installed app.
 xcodebuild -project Rectangle.xcodeproj -scheme Rectangle -configuration Release \
     -destination 'generic/platform=macOS' -derivedDataPath "$derived" \
-    -clonedSourcePackagesDirPath "$packages" -disableAutomaticPackageResolution build
-built="$derived/Build/Products/Release/NoiseOFF.tangle.app"
+    -clonedSourcePackagesDirPath "$packages" -disableAutomaticPackageResolution ONLY_ACTIVE_ARCH=NO build
+built="$derived/Build/Products/Release/1off.tile.app"
 test -d "$built" && test ! -L "$built"
-stage="$(mktemp -d /Applications/.noiseoff-stage.XXXXXXXX)"
-candidate="$stage/NoiseOFF.tangle.app"
+stage="$(mktemp -d /Applications/.tile-stage.XXXXXXXX)"
+candidate="$stage/1off.tile.app"
 /usr/bin/ditto --noextattr --norsrc "$built" "$candidate"
+/usr/bin/lipo "$candidate/Contents/MacOS/1off.tile" -verify_arch arm64
+/usr/bin/lipo "$candidate/Contents/MacOS/1off.tile" -verify_arch x86_64
 validate_app "$candidate" || { echo 'The staged application failed identity or signature verification.' >&2; exit 1; }
 cmp "$project/LICENSE" "$candidate/Contents/Resources/LICENSE" || {
     echo 'The staged application is missing the exact repository license.' >&2
@@ -101,11 +103,13 @@ func poll(until condition: () -> Bool) -> Bool {
 }
 if mode == "quit" {
     let apps = instances()
-    guard apps.count <= 1 else { stop("More than one NoiseOFF.tangle instance is running.") }
+    guard apps.count <= 1 else { stop("More than one 1off.tile instance is running.") }
     if let app = apps.first {
-        guard app.bundleURL?.lastPathComponent == "NoiseOFF.tangle.app",
-              app.terminate(), poll(until: { instances().isEmpty }) else {
-            stop("NoiseOFF.tangle did not quit cleanly; no force quit was attempted.")
+        guard app.bundleURL?.standardizedFileURL.path == destination else {
+            stop("Quit the copy of 1off.tile running outside the installation path first.")
+        }
+        guard app.terminate(), poll(until: { instances().isEmpty }) else {
+            stop("1off.tile did not quit cleanly; no force quit was attempted.")
         }
     }
 } else {

@@ -9,7 +9,7 @@ struct WelcomeView: View {
 
     var body: some View {
         VStack(spacing: 16) {
-            Text("Welcome to NoiseOFF.tangle!")
+            Text("Welcome to 1off.tile!")
                 .font(.largeTitle)
                 .bold()
                 .multilineTextAlignment(.center)

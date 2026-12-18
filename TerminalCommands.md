@@ -1,6 +1,6 @@
-# NoiseOFF.tangle Terminal Preferences
+# 1off.tile Terminal Preferences
 
-These examples modify the fork's own `pro.1off.noiseoff.tangle` preference domain. Do not substitute an installed Rectangle or Rectangle Pro domain when testing the fork. Restart the fork after changing preferences. For keyboard shortcuts, use the documented key codes and modifier flags.
+These examples modify the fork's own `pro.1off.tile` preference domain. Do not substitute an installed Rectangle or Rectangle Pro domain when testing the fork. Restart the fork after changing preferences. For keyboard shortcuts, use the documented key codes and modifier flags.
 
 ## Contents
 
@@ -12,7 +12,7 @@ These examples modify the fork's own `pro.1off.noiseoff.tangle` preference domai
 - [Make the half actions tile like Windows or KDE](#make-the-half-actions-tile-like-windows-or-kde)
 - [Adjust macOS Ventura Stage Manager size](#adjust-macos-ventura-stage-manager-size)
 - [Make Center respect the Stage Manager strip](#make-center-respect-the-stage-manager-strip)
-- [Enable Todo Mode](#enable-todo-mode)
+- [Enable Pin Mode](#enable-pin-mode)
 - [Only allow drag-to-snap when modifier keys are pressed](#only-allow-drag-to-snap-when-modifier-keys-are-pressed)
 - [Almost Maximize](#almost-maximize)
 - [Repeated Maximize restores the previous size and position](#repeated-maximize-restores-the-previous-size-and-position)
@@ -46,7 +46,7 @@ These examples modify the fork's own `pro.1off.noiseoff.tangle` preference domai
 - [Apply an action to every new window](#apply-an-action-to-every-new-window)
 - [Change the order of displays to order by x coordinate](#change-the-order-of-displays-to-order-by-x-coordinate-for-next-and-prev-displays-commands)
 - [Keep window size when moving a maximized window to another display](#keep-window-size-when-moving-a-maximized-window-to-another-display)
-- [Repeat the last Rectangle action when moving to another display](#repeat-the-last-rectangle-action-when-moving-to-another-display)
+- [Repeat the last 1off.tile action when moving to another display](#repeat-the-last-1offtile-action-when-moving-to-another-display)
 - [Offset cycling position when overlapping another window](#offset-cycling-position-when-overlapping-another-window)
 - [Move windows that can't fill the snap area to the edge](#move-windows-that-cant-fill-the-snap-area-to-the-edge)
 - [Apps using native resize during window animations](#apps-using-native-resize-during-window-animations)
@@ -57,7 +57,7 @@ These examples modify the fork's own `pro.1off.noiseoff.tangle` preference domai
 If you wish to change the default shortcuts after first launch click "Restore Default Shortcuts" in the settings tab of the preferences window. Alternatively, you can set it with the following terminal command followed by app restart. True is for the recommended shortcuts, false is for Spectacle's.
 
 ```bash
-defaults write pro.1off.noiseoff.tangle alternateDefaultShortcuts -bool true
+defaults write pro.1off.tile alternateDefaultShortcuts -bool true
 ```
 
 ## Adjust Behavior on Repeated Commands
@@ -68,7 +68,7 @@ If this setting is not checked, then each time you execute a half or quarter act
 The cycling behavior can be disabled entirely with:
 
 ```bash
-defaults write pro.1off.noiseoff.tangle subsequentExecutionMode -int 2
+defaults write pro.1off.tile subsequentExecutionMode -int 2
 ```
 
 `subsequentExecutionMode` accepts the following values:
@@ -85,13 +85,13 @@ defaults write pro.1off.noiseoff.tangle subsequentExecutionMode -int 2
 This is off by default. With "Move to adjacent display on side actions" selected as the repeated command, repeating Left Third, Right Third, First Fourth or Last Fourth moves the window to the adjacent display, the same way the left and right halves do. Without this setting, those repeats cycle the window through positions on the same display. Without a second display, they keep cycling.
 
 ```bash
-defaults write pro.1off.noiseoff.tangle thirdsAndFourthsAcrossDisplays -bool true
+defaults write pro.1off.tile thirdsAndFourthsAcrossDisplays -bool true
 ```
 
 To turn it off again, delete the setting:
 
 ```bash
-defaults delete pro.1off.noiseoff.tangle thirdsAndFourthsAcrossDisplays
+defaults delete pro.1off.tile thirdsAndFourthsAcrossDisplays
 ```
 
 ## Cycle thirds on repeated Center Half commands
@@ -99,7 +99,7 @@ defaults delete pro.1off.noiseoff.tangle thirdsAndFourthsAcrossDisplays
 Set Center Half to cycle thirds sizes: 1/2 -> 2/3 -> 1/3 with:
 
 ```bash
-defaults write pro.1off.noiseoff.tangle centerHalfCycles -int 1
+defaults write pro.1off.tile centerHalfCycles -int 1
 ```
 
 ## Resize on Directional Move
@@ -112,7 +112,7 @@ This size will cycle between 1/2 -> 2/3 -> 1/3 of the screen’s width/height.
 Note that if subsequent execution mode is set to cycle displays when this is enabled, Move Left and Move Right will always resize to 1/2, and pressing it again will move to the next display.
 
 ```bash
-defaults write pro.1off.noiseoff.tangle resizeOnDirectionalMove -bool true
+defaults write pro.1off.tile resizeOnDirectionalMove -bool true
 ```
 
 ## Make the half actions tile like Windows or KDE
@@ -126,7 +126,7 @@ By default, Left Half, Right Half, Top Half and Bottom Half always give the wind
 - Windows that are not tiled, and halves that get their own action again, behave as usual (repeated executions still cycle sizes or move across displays, depending on the setting for repeated commands).
 
 ```bash
-defaults write pro.1off.noiseoff.tangle halvesPreserveOtherAxisSize -bool true
+defaults write pro.1off.tile halvesPreserveOtherAxisSize -bool true
 ```
 
 ## Adjust macOS Ventura Stage Manager size
@@ -134,13 +134,13 @@ defaults write pro.1off.noiseoff.tangle halvesPreserveOtherAxisSize -bool true
 By default, the Stage Manager area will be set to 190, if enabled.
 
 ```bash
-defaults write pro.1off.noiseoff.tangle stageSize -float <VALUE>
+defaults write pro.1off.tile stageSize -float <VALUE>
 ```
 
 To set it to a proportion of your screen's width, set it to a value between 0 and 1.
 
 ```bash
-defaults write pro.1off.noiseoff.tangle stageSize -float <VALUE_BETWEEN_0_AND_1>
+defaults write pro.1off.tile stageSize -float <VALUE_BETWEEN_0_AND_1>
 ```
 
 ## Make Center respect the Stage Manager strip
@@ -148,17 +148,17 @@ defaults write pro.1off.noiseoff.tangle stageSize -float <VALUE_BETWEEN_0_AND_1>
 By default, Center and the extra centering with prominence command ignore the Stage Manager strip and center the window on the full width of the screen, even while the other actions leave room for the strip. Enable this to have those two commands leave room for it too:
 
 ```bash
-defaults write pro.1off.noiseoff.tangle alwaysAccountForStage -bool true
+defaults write pro.1off.tile alwaysAccountForStage -bool true
 ```
 
 This only affects those two commands. Like every other action, they only leave room for the strip while it is actually showing with windows in it, so this is not a way to keep a permanent gap on that side of the screen; for that, see [Setting gaps at the screen edges](#setting-gaps-at-the-screen-edges).
 
-## Enable Todo Mode
+## Enable Pin Mode
 
-See the [wiki](https://github.com/rxhanson/Rectangle/wiki/Todo-Mode) for more info.
+Pin Mode reserves part of the screen for a chosen app. Other window actions account for this area. The preference key remains unchanged for compatibility.
 
 ```bash
-defaults write pro.1off.noiseoff.tangle todo -int 1
+defaults write pro.1off.tile todo -int 1
 ```
 
 ## Only allow drag-to-snap when modifier keys are pressed
@@ -176,7 +176,7 @@ Modifier keys can be combined by adding the sum of Integer Values together.
 This command would be for restricting snap to the cmd key:
 
 ```bash
-defaults write pro.1off.noiseoff.tangle snapModifiers -int 1048576
+defaults write pro.1off.tile snapModifiers -int 1048576
 ```
 
 ## Almost Maximize
@@ -184,21 +184,21 @@ defaults write pro.1off.noiseoff.tangle snapModifiers -int 1048576
 By default, "Almost Maximize" will resize the window to 90% of the screen (width & height).
 
 ```bash
-defaults write pro.1off.noiseoff.tangle almostMaximizeHeight -float <VALUE_BETWEEN_0_&_1>
+defaults write pro.1off.tile almostMaximizeHeight -float <VALUE_BETWEEN_0_&_1>
 ```
 
 ```bash
-defaults write pro.1off.noiseoff.tangle almostMaximizeWidth -float <VALUE_BETWEEN_0_&_1>
+defaults write pro.1off.tile almostMaximizeWidth -float <VALUE_BETWEEN_0_&_1>
 ```
 
 ## Repeated Maximize restores the previous size and position
 
-By default, executing "Maximize" or "Almost Maximize" on a window that is already in that state does nothing. With this enabled, executing the same action again on a window that Rectangle has just maximized (or almost maximized) moves the window back to the size and position it had right before, so the shortcut toggles between the two. A window that was moved or resized by other means in between is maximized as usual.
+By default, executing "Maximize" or "Almost Maximize" on a window that is already in that state does nothing. With this enabled, executing the same action again on a window that 1off.tile has just maximized (or almost maximized) moves the window back to the size and position it had right before, so the shortcut toggles between the two. A window that was moved or resized by other means in between is maximized as usual.
 
 This can also be toggled with the "Repeated Maximize restores the previous size and position" checkbox at the bottom of the "Extras" popover in the General tab of the Settings window.
 
 ```bash
-defaults write pro.1off.noiseoff.tangle repeatedMaximizeRestoresPrevious -bool true
+defaults write pro.1off.tile repeatedMaximizeRestoresPrevious -bool true
 ```
 
 ## Add an extra centering command with custom size
@@ -206,12 +206,12 @@ defaults write pro.1off.noiseoff.tangle repeatedMaximizeRestoresPrevious -bool t
 This extra command is not available in the UI. You'll need to know which keycode and modifier flags you want.
 
 ```bash
-defaults write pro.1off.noiseoff.tangle specified -dict-add keyCode -float 8 modifierFlags -float 1966080
+defaults write pro.1off.tile specified -dict-add keyCode -float 8 modifierFlags -float 1966080
 ```
 
 ```bash
-defaults write pro.1off.noiseoff.tangle specifiedHeight -float 1050
-defaults write pro.1off.noiseoff.tangle specifiedWidth -float 1680
+defaults write pro.1off.tile specifiedHeight -float 1050
+defaults write pro.1off.tile specifiedWidth -float 1680
 ```
 
 ## Add an extra centering with prominence command
@@ -225,7 +225,7 @@ The key code is:
 For example, the command for setting the shortcut to `ctrl option command C` would be:
 
 ```bash
-defaults write pro.1off.noiseoff.tangle centerProminently -dict-add keyCode -float 8 modifierFlags -float 1835305
+defaults write pro.1off.tile centerProminently -dict-add keyCode -float 8 modifierFlags -float 1835305
 ```
 
 
@@ -248,7 +248,7 @@ The key codes are:
 For example, the command for setting the top left ninth shortcut to `ctrl opt shift 1` would be:
 
 ```bash
-defaults write pro.1off.noiseoff.tangle topLeftNinth -dict-add keyCode -float 18 modifierFlags -float 917504
+defaults write pro.1off.tile topLeftNinth -dict-add keyCode -float 18 modifierFlags -float 917504
 ```
 
 ## Add extra "eighths" sizing commands
@@ -269,7 +269,7 @@ The key codes are:
 For example, the command for setting the top left eighth shortcut to `ctrl opt shift 1` would be:
 
 ```bash
-defaults write pro.1off.noiseoff.tangle topLeftEighth -dict-add keyCode -float 18 modifierFlags -float 917504
+defaults write pro.1off.tile topLeftEighth -dict-add keyCode -float 18 modifierFlags -float 917504
 ```
 
 ## Add extra "full-height eighths" sizing commands
@@ -290,7 +290,7 @@ The key codes are:
 For example, the command for setting the first vertical eighth shortcut to `ctrl opt shift 1` would be:
 
 ```bash
-defaults write pro.1off.noiseoff.tangle firstVerticalEighth -dict-add keyCode -float 18 modifierFlags -float 917504
+defaults write pro.1off.tile firstVerticalEighth -dict-add keyCode -float 18 modifierFlags -float 917504
 ```
 
 Repeating `firstVerticalEighth` cycles forward through all 8 positions. Repeating `lastVerticalEighth` cycles through them in reverse when repeated-command behavior is enabled.
@@ -311,7 +311,7 @@ The key codes are:
 For example, the command for setting the first vertical sixth shortcut to `ctrl opt shift 1` would be:
 
 ```bash
-defaults write pro.1off.noiseoff.tangle firstVerticalSixth -dict-add keyCode -float 18 modifierFlags -float 917504
+defaults write pro.1off.tile firstVerticalSixth -dict-add keyCode -float 18 modifierFlags -float 917504
 ```
 
 Repeating `firstVerticalSixth` cycles forward through all 6 positions. Repeating `lastVerticalSixth` cycles through them in reverse when repeated-command behavior is enabled.
@@ -319,10 +319,10 @@ Repeating `firstVerticalSixth` cycles forward through all 6 positions. Repeating
 To instead have repeating any of them cycle the window through the three placements available inside that sixth (the whole sixth, then half of it: the top half of a column, or the left half of a row on a portrait display, then the other half, then the whole sixth again):
 
 ```bash
-defaults write pro.1off.noiseoff.tangle verticalSixthsCycleTwelfths -bool true
+defaults write pro.1off.tile verticalSixthsCycleTwelfths -bool true
 ```
 
-## Add additional "thirds" sizing commands 
+## Add additional "thirds" sizing commands
 
 These commands for resizing to corner two-thirds are not available in the UI but can be configured via CLI.
 
@@ -338,7 +338,7 @@ The key codes are:
 For example, the command for setting the top left two-thirds shortcut to `ctrl opt shift 1` would be:
 
 ```bash
-defaults write pro.1off.noiseoff.tangle topLeftThird -dict-add keyCode -float 18 modifierFlags -float 917504
+defaults write pro.1off.tile topLeftThird -dict-add keyCode -float 18 modifierFlags -float 917504
 ```
 
 ## Add doubling/halving window sizing commands
@@ -361,7 +361,7 @@ The action direction (e.g., "Right") is the direction that the center of the win
 For example, the command for setting the doubleWidthRight shortcut to `ctrl option shift right` would be:
 
 ```bash
-defaults write pro.1off.noiseoff.tangle doubleWidthRight -dict-add keyCode -float 124 modifierFlags -float 11403555
+defaults write pro.1off.tile doubleWidthRight -dict-add keyCode -float 124 modifierFlags -float 11403555
 ```
 
 ## Add additional tiling and cascading commands
@@ -384,7 +384,7 @@ _tileActiveApp_ tiles only windows belonging to the currently active (foremost) 
 For example, the command for setting the cascadeActiveApp shortcut to `ctrl shift 2` would be:
 
 ```bash
-defaults write pro.1off.noiseoff.tangle cascadeActiveApp -dict-add keyCode -float 2 modifierFlags -float 393475
+defaults write pro.1off.tile cascadeActiveApp -dict-add keyCode -float 2 modifierFlags -float 393475
 ```
 
 ## Modify the "footprint" displayed for drag to snap area
@@ -392,31 +392,31 @@ defaults write pro.1off.noiseoff.tangle cascadeActiveApp -dict-add keyCode -floa
 Adjust the alpha (transparency). Default is 0.3, or 0 for the blurred preview, where it controls tint opacity.
 
 ```bash
-defaults write pro.1off.noiseoff.tangle footprintAlpha -float <VALUE_BETWEEN_0_&_1>
+defaults write pro.1off.tile footprintAlpha -float <VALUE_BETWEEN_0_&_1>
 ```
 
 Change the border width. Default is 2 (used to be 1), or 1 for the blurred preview. A custom value overrides either default.
 
 ```bash
-defaults write pro.1off.noiseoff.tangle footprintBorderWidth -float <NUM_PIXELS>
+defaults write pro.1off.tile footprintBorderWidth -float <NUM_PIXELS>
 ```
 
 Disable the fade.
 
 ```bash
-defaults write pro.1off.noiseoff.tangle footprintFade -int 2
+defaults write pro.1off.tile footprintFade -int 2
 ```
 
 Change the color. With blur enabled, this sets the tint color. Delete `footprintColor` to restore the automatic light/dark tint color.
 
 ```bash
-defaults write pro.1off.noiseoff.tangle footprintColor -string "{\"red\":0,\"blue\":0.5,\"green\":0.5}"
+defaults write pro.1off.tile footprintColor -string "{\"red\":0,\"blue\":0.5,\"green\":0.5}"
 ```
 
 Change the animation duration. The value is a multiplier. Default is 0 (no movement animation).
 
 ```bash
-defaults write pro.1off.noiseoff.tangle footprintAnimationDurationMultiplier -float <MULTIPLIER>
+defaults write pro.1off.tile footprintAnimationDurationMultiplier -float <MULTIPLIER>
 ```
 
 ## Move Up/Down/Left/Right: Don't center on edge
@@ -424,21 +424,21 @@ defaults write pro.1off.noiseoff.tangle footprintAnimationDurationMultiplier -fl
 By default, the directional move will center the window along the edge that the window is being moved to.
 
 ```bash
-defaults write pro.1off.noiseoff.tangle centeredDirectionalMove -int 2
+defaults write pro.1off.tile centeredDirectionalMove -int 2
 ```
 
 ## Make Smaller limits
 
 By default, "Make Smaller" will decrease the window until it reaches 25% of the screen (width & height).
 
-Set either value to `0` to disable Rectangle's screen-relative limit for that dimension and rely on the application's native minimum size.
+Set either value to `0` to disable 1off.tile's screen-relative limit for that dimension and rely on the application's native minimum size.
 
 ```bash
-defaults write pro.1off.noiseoff.tangle minimumWindowWidth -float <VALUE_BETWEEN_0_&_1>
+defaults write pro.1off.tile minimumWindowWidth -float <VALUE_BETWEEN_0_&_1>
 ```
 
 ```bash
-defaults write pro.1off.noiseoff.tangle minimumWindowHeight -float <VALUE_BETWEEN_0_&_1>
+defaults write pro.1off.tile minimumWindowHeight -float <VALUE_BETWEEN_0_&_1>
 ```
 
 ## Make Smaller/Make Larger size increments
@@ -446,7 +446,7 @@ defaults write pro.1off.noiseoff.tangle minimumWindowHeight -float <VALUE_BETWEE
 By default, "Make Smaller" and "Make Larger" change the window height/width by 30 pixels.
 
 ```bash
-defaults write pro.1off.noiseoff.tangle sizeOffset -float <NUM_PIXELS>
+defaults write pro.1off.tile sizeOffset -float <NUM_PIXELS>
 ```
 
 ## Make Smaller/Make Larger "curtain resize" with gaps
@@ -454,7 +454,7 @@ defaults write pro.1off.noiseoff.tangle sizeOffset -float <NUM_PIXELS>
 By default, windows touching the edge of the screen will keep those shared edges the same while only resizing the non-shared edge. With window gaps, this is a little ambiguous since the edges don't actually touch the screen, so you can disable it for traditional, floating resizing:
 
 ```bash
-defaults write pro.1off.noiseoff.tangle curtainChangeSize -int 2
+defaults write pro.1off.tile curtainChangeSize -int 2
 ```
 
 ## Make Smaller/Make Larger width only
@@ -464,8 +464,8 @@ By default, "Make Smaller" and "Make Larger" change both, the window height and 
 For example, if you want to assign `ctrl option ]` to _largerWidth_ and `ctrl option [` to _smallerWidth_, the commands would be:
 
 ```bash
-defaults write pro.1off.noiseoff.tangle largerWidth -dict-add keyCode -float 30 modifierFlags -float 786432
-defaults write pro.1off.noiseoff.tangle smallerWidth -dict-add keyCode -float 33 modifierFlags -float 786432
+defaults write pro.1off.tile largerWidth -dict-add keyCode -float 30 modifierFlags -float 786432
+defaults write pro.1off.tile smallerWidth -dict-add keyCode -float 33 modifierFlags -float 786432
 ```
 
 ## Make Smaller/Make Larger height only
@@ -475,8 +475,8 @@ Similarly, if you only want to change the window height without changing window 
 For example, if you want to assign `ctrl option shift ]` to _largerHeight_ and `ctrl option shift [` to _smallerHeight_, the commands would be:
 
 ```bash
-defaults write pro.1off.noiseoff.tangle largerHeight -dict-add keyCode -float 30 modifierFlags -float 917504
-defaults write pro.1off.noiseoff.tangle smallerHeight -dict-add keyCode -float 33 modifierFlags -float 917504
+defaults write pro.1off.tile largerHeight -dict-add keyCode -float 30 modifierFlags -float 917504
+defaults write pro.1off.tile smallerHeight -dict-add keyCode -float 33 modifierFlags -float 917504
 ```
 
 ## Make Smaller shrink the height of full-height windows
@@ -484,13 +484,13 @@ defaults write pro.1off.noiseoff.tangle smallerHeight -dict-add keyCode -float 3
 By default, "Make Smaller" keeps the height of a window that spans the full height of the screen (for example after "Half" or "Maximize Height") and only shrinks its width. Enable this to shrink the height as well:
 
 ```bash
-defaults write pro.1off.noiseoff.tangle smallerShrinksMaximizedHeight -bool true
+defaults write pro.1off.tile smallerShrinksMaximizedHeight -bool true
 ```
 
 ## Disabling window restore when moving windows
 
 ```bash
-defaults write pro.1off.noiseoff.tangle unsnapRestore -int 2
+defaults write pro.1off.tile unsnapRestore -int 2
 ```
 
 ## Disabling window restore when moving windows sized by "Make Smaller" or "Make Larger"
@@ -498,7 +498,7 @@ defaults write pro.1off.noiseoff.tangle unsnapRestore -int 2
 Keeps the window restore behavior above for everything else:
 
 ```bash
-defaults write pro.1off.noiseoff.tangle unsnapRestoreFromSizeChange -int 2
+defaults write pro.1off.tile unsnapRestoreFromSizeChange -int 2
 ```
 
 This can also be toggled with the "Also restore windows resized with Larger or Smaller" checkbox in the Snap Areas tab of the Settings window.
@@ -508,10 +508,10 @@ This can also be toggled with the "Also restore windows resized with Larger or S
 Each margin is configured separately, and has a default value of 5
 
 ```bash
-defaults write pro.1off.noiseoff.tangle snapEdgeMarginTop -int 10
-defaults write pro.1off.noiseoff.tangle snapEdgeMarginBottom -int 10
-defaults write pro.1off.noiseoff.tangle snapEdgeMarginLeft -int 10
-defaults write pro.1off.noiseoff.tangle snapEdgeMarginRight -int 10
+defaults write pro.1off.tile snapEdgeMarginTop -int 10
+defaults write pro.1off.tile snapEdgeMarginBottom -int 10
+defaults write pro.1off.tile snapEdgeMarginLeft -int 10
+defaults write pro.1off.tile snapEdgeMarginRight -int 10
 ```
 
 ## Snapping before reaching screen edges
@@ -519,54 +519,54 @@ defaults write pro.1off.noiseoff.tangle snapEdgeMarginRight -int 10
 The “Snap before reaching screen edges” toggle sets `snapBeforeReachingEdges` to 20 points when enabled and 0 when disabled. A custom distance can be set with:
 
 ```bash
-defaults write pro.1off.noiseoff.tangle snapBeforeReachingEdges -float 30
+defaults write pro.1off.tile snapBeforeReachingEdges -float 30
 ```
 
-Restart Rectangle after changing the value. A positive distance overrides the `snapEdgeMargin` values on exposed outer edges, even when those margins are larger. Shared display boundaries and corner targets retain their existing margins. Set the distance to 0 to return to the configured edge margins.
+Restart 1off.tile after changing the value. A positive distance overrides the `snapEdgeMargin` values on exposed outer edges, even when those margins are larger. Shared display boundaries and corner targets retain their existing margins. Set the distance to 0 to return to the configured edge margins.
 
 ## Setting gaps at the screen edges
 
 You can specify gaps at the edges of your screen that will be left uncovered by window resizing operations. This is useful if, for example, you use a dock replacement that should not have windows overlapping it.
 
 ```bash
-defaults write pro.1off.noiseoff.tangle screenEdgeGapTop -int 10
-defaults write pro.1off.noiseoff.tangle screenEdgeGapBottom -int 10
-defaults write pro.1off.noiseoff.tangle screenEdgeGapLeft -int 10
-defaults write pro.1off.noiseoff.tangle screenEdgeGapRight -int 10
+defaults write pro.1off.tile screenEdgeGapTop -int 10
+defaults write pro.1off.tile screenEdgeGapBottom -int 10
+defaults write pro.1off.tile screenEdgeGapLeft -int 10
+defaults write pro.1off.tile screenEdgeGapRight -int 10
 ```
 
 You can also separately specify the gap for a screen with a notch. Useful for multi display setups if you are using a menubar replacement. When this is set, it replaces `screenEdgeGapTop` on screens with a notch, so a value of `0` removes the top gap on those screens.
 
 ```bash
-defaults write pro.1off.noiseoff.tangle screenEdgeGapTopNotch -int 5
+defaults write pro.1off.tile screenEdgeGapTopNotch -int 5
 ```
 
 To go back to using `screenEdgeGapTop` on screens with a notch:
 
 ```bash
-defaults delete pro.1off.noiseoff.tangle screenEdgeGapTopNotch
+defaults delete pro.1off.tile screenEdgeGapTopNotch
 ```
 
 If you want these gaps to be applied on your main screen only you can set screenEdgeGapsOnMainScreenOnly. Useful for multi display setups where only one screen has some dock replacement.
 
 ```bash
-defaults write pro.1off.noiseoff.tangle screenEdgeGapsOnMainScreenOnly -bool true
+defaults write pro.1off.tile screenEdgeGapsOnMainScreenOnly -bool true
 ```
 
 ## Use the full screen height when the menu bar is hidden
 
-Some apps hide the menu bar only while they are frontmost (for example with `LSUIPresentationMode` in their Info.plist). macOS keeps reporting the menu bar's strip as reserved to other apps, so Rectangle leaves it empty at the top of the screen. To have Rectangle use the whole screen height instead, execute:
+Some apps hide the menu bar only while they are frontmost (for example with `LSUIPresentationMode` in their Info.plist). macOS keeps reporting the menu bar's strip as reserved to other apps, so 1off.tile leaves it empty at the top of the screen. To have 1off.tile use the whole screen height instead, execute:
 
 ```bash
-defaults write pro.1off.noiseoff.tangle ignoreMenuBar -bool true
+defaults write pro.1off.tile ignoreMenuBar -bool true
 ```
 
 Only enable this when your menu bar is hidden: while it is visible, macOS keeps windows below it, so a full-height window is pushed down and its bottom edge ends up off screen. If the menu bar is hidden system-wide in System Settings, macOS already reports the full height and this changes nothing. Windows stay below the notch on displays that have one, and the screen edge gaps above still apply.
 
-Restart Rectangle after changing this preference. To restore the default:
+Restart 1off.tile after changing this preference. To restore the default:
 
 ```bash
-defaults delete pro.1off.noiseoff.tangle ignoreMenuBar
+defaults delete pro.1off.tile ignoreMenuBar
 ```
 
 ## Ignore specific drag to snap areas
@@ -591,13 +591,13 @@ Each drag to snap area on the edge of a screen can be ignored with a single Term
 To disable the top (maximize) snap area, execute:
 
 ```bash
-defaults write pro.1off.noiseoff.tangle ignoredSnapAreas -int 1
+defaults write pro.1off.tile ignoredSnapAreas -int 1
 ```
 
 To disable the Top Half and Bottom Half snap areas, the bit field would be 1111 0000 0000, or 3840
 
 ```bash
-defaults write pro.1off.noiseoff.tangle ignoredSnapAreas -int 3840
+defaults write pro.1off.tile ignoredSnapAreas -int 3840
 ```
 
 ## Disabling gaps when maximizing
@@ -607,13 +607,13 @@ By default, the "Gaps between windows" setting applies to "Maximize" and "Maximi
 To disable the gaps for "Maximize", execute:
 
 ```bash
-defaults write pro.1off.noiseoff.tangle applyGapsToMaximize -int 2
+defaults write pro.1off.tile applyGapsToMaximize -int 2
 ```
 
 To disable the gaps for "Maximize Height", execute:
 
 ```bash
-defaults write pro.1off.noiseoff.tangle applyGapsToMaximizeHeight -int 2
+defaults write pro.1off.tile applyGapsToMaximizeHeight -int 2
 ```
 
 ## Enabling snap areas for sixths
@@ -621,7 +621,7 @@ defaults write pro.1off.noiseoff.tangle applyGapsToMaximizeHeight -int 2
 To enable snap areas for sixths corners, execute: 
 
 ```bash
-defaults write pro.1off.noiseoff.tangle sixthsSnapArea -bool true
+defaults write pro.1off.tile sixthsSnapArea -bool true
 ```
 
 Once enabled, you can drag a window to the corner, then move it along the edge towards the thirds area to snap to a sixth.
@@ -631,24 +631,24 @@ Once enabled, you can drag a window to the corner, then move it along the edge t
 There's an option in the UI for moving the cursor with the window when going across displays, but here's an option for moving it with any shortcut:
 
 ```bash
-defaults write pro.1off.noiseoff.tangle moveCursor -int 1
+defaults write pro.1off.tile moveCursor -int 1
 ```
 
 ## Control Enhanced UI handling
 
-Some apps enable the macOS `AXEnhancedUserInterface` accessibility mode. Rectangle disables this mode while moving or resizing a window because its animated window updates can otherwise produce incorrect frames. Chromium browsers can also enable expensive web accessibility processing when the mode is restored.
+Some apps enable the macOS `AXEnhancedUserInterface` accessibility mode. 1off.tile disables this mode while moving or resizing a window because its animated window updates can otherwise produce incorrect frames. Chromium browsers can also enable expensive web accessibility processing when the mode is restored.
 
-Rectangle uses automatic handling by default: it restores Enhanced UI for other apps, but leaves it disabled after Rectangle window actions, when known Chromium browser families activate, and when one is already frontmost as Rectangle starts. VoiceOver and Switch Control keep the prior restore behavior. The behavior can be overridden with:
+1off.tile uses automatic handling by default: it restores Enhanced UI for other apps, but leaves it disabled after 1off.tile window actions, when known Chromium browser families activate, and when one is already frontmost as 1off.tile starts. VoiceOver and Switch Control keep the prior restore behavior. The behavior can be overridden with:
 
 ```bash
-defaults write pro.1off.noiseoff.tangle enhancedUI -int <MODE>
+defaults write pro.1off.tile enhancedUI -int <MODE>
 ```
 
 `enhancedUI` accepts the following values:
 
 | Mode | Behavior |
 |------|----------|
-| `1` | Always restore Enhanced UI after a Rectangle window action if it was enabled beforehand. Use this when assistive software depends on the mode. |
+| `1` | Always restore Enhanced UI after a 1off.tile window action if it was enabled beforehand. Use this when assistive software depends on the mode. |
 | `2` | Disable Enhanced UI when encountered and do not restore it. |
 | `3` | Behave like mode 2 and also disable Enhanced UI whenever the frontmost app changes. |
 | `4` | Automatic handling (default). |
@@ -664,53 +664,53 @@ Windows that are slowly moved above the menu bar will still go into Mission Cont
 Once this is enabled, the checkbox for it is visible in the Snap Areas tab of the Preferences window.
 
 ```bash
-defaults write pro.1off.noiseoff.tangle missionControlDragging -int 2
+defaults write pro.1off.tile missionControlDragging -int 2
 ```
 
 Change the allowed off-screen distance. The value is in pixels and is tied to the speed. Default is 25.
 
 ```bash
-defaults write pro.1off.noiseoff.tangle missionControlDraggingAllowedOffscreenDistance -float <DISTANCE>
+defaults write pro.1off.tile missionControlDraggingAllowedOffscreenDistance -float <DISTANCE>
 ```
 
 Change the disallowed duration. The value is in milliseconds. Default is 250.
 
 ```bash
-defaults write pro.1off.noiseoff.tangle missionControlDraggingDisallowedDuration -int <DURATION>
+defaults write pro.1off.tile missionControlDraggingDisallowedDuration -int <DURATION>
 ```
 
 ## Change the behavior of double-click window title bar
 
-To change the action ([list](https://github.com/rxhanson/Rectangle/blob/master/Rectangle/WindowAction.swift)):
+To change the action, use the action ID from [the fork’s WindowAction enum](Rectangle/WindowAction/WindowAction.swift), plus one:
 
 ```bash
-defaults write pro.1off.noiseoff.tangle doubleClickTitleBar -int <ACTION_ID + 1>
+defaults write pro.1off.tile doubleClickTitleBar -int <ACTION_ID + 1>
 ```
 
 To disable restore when double-clicked again:
 
 ```bash
-defaults write pro.1off.noiseoff.tangle doubleClickTitleBarRestore -int 2
+defaults write pro.1off.tile doubleClickTitleBarRestore -int 2
 ```
 
 To disable double-click window title bar only for specific bundle ids (in example, Outlook):
 
 ```bash
-defaults write pro.1off.noiseoff.tangle doubleClickTitleBarIgnoredApps -string "[\"com.microsoft.Outlook\"]"
+defaults write pro.1off.tile doubleClickTitleBarIgnoredApps -string "[\"com.microsoft.Outlook\"]"
 ```
 
 ## Apply an action to every new window
 
-Rectangle can run one of its window actions on each window an application opens, for example to maximize new windows. The value takes the same names as the `noiseoff-tangle://execute-action` URLs listed in the [README](README.md#url-commands), such as `maximize`, `almost-maximize`, `center` or `left-half`. Actions that arrange several windows (`tile-all`, `cascade-all`, `cascade-active-app` and the like), the display moves (`next-display`, `previous-display`, `display-one` and so on) and `restore` are not accepted:
+1off.tile can run one of its window actions on each window an application opens, for example to maximize new windows. The value takes the same names as the `oneoff-tile://execute-action` URLs listed in the [README](README.md#url-commands), such as `maximize`, `almost-maximize`, `center` or `left-half`. Actions that arrange several windows (`tile-all`, `cascade-all`, `cascade-active-app` and the like), the display moves (`next-display`, `previous-display`, `display-one` and so on) and `restore` are not accepted:
 
 ```bash
-defaults write pro.1off.noiseoff.tangle newWindowAction -string maximize
+defaults write pro.1off.tile newWindowAction -string maximize
 ```
 
-Only ordinary windows of apps that have a Dock icon are affected; menu bar utilities are not watched. Dialogs, sheets, palettes, minimized and full-screen windows are left alone, as are apps on Rectangle's ignore list, the Todo app while Todo mode is on, windows that already exist when Rectangle starts, and a window that appears while you are dragging with the mouse, such as a tab torn off into its own window. Windows an app restores while it launches count as new. To turn it off:
+Only ordinary windows of apps that have a Dock icon are affected; menu bar utilities are not watched. Dialogs, sheets, palettes, minimized and full-screen windows are left alone, as are apps on 1off.tile's ignore list, the pinned app while Pin Mode is on, windows that already exist when 1off.tile starts, and a window that appears while you are dragging with the mouse, such as a tab torn off into its own window. Windows an app restores while it launches count as new. To turn it off:
 
 ```bash
-defaults delete pro.1off.noiseoff.tangle newWindowAction
+defaults delete pro.1off.tile newWindowAction
 ```
 
 ## Change the order of displays to order by x coordinate for next and prev displays commands
@@ -718,7 +718,7 @@ defaults delete pro.1off.noiseoff.tangle newWindowAction
 By default, display order is left-to-right, line-by-line. You can change this to be ordered by x coordinate, left-to-right, regardless of which vertical position of the display. This was the default behavior prior to v0.87.
 
 ```bash
-defaults write pro.1off.noiseoff.tangle screensOrderedByX -int 1
+defaults write pro.1off.tile screensOrderedByX -int 1
 ```
 
 ## Keep window size when moving a maximized window to another display
@@ -726,27 +726,27 @@ defaults write pro.1off.noiseoff.tangle screensOrderedByX -int 1
 By default, moving a maximized window to the next or previous display re-maximizes it to fill the destination display. Disable this to keep the window's size and center it on the destination display instead (so a window maximized on a smaller display won't grow to fill a larger one). This can also be toggled from Settings via the "Maximize window when moved to another display" checkbox.
 
 ```bash
-defaults write pro.1off.noiseoff.tangle autoMaximize -int 2
+defaults write pro.1off.tile autoMaximize -int 2
 ```
 
 To restore the default behavior:
 
 ```bash
-defaults write pro.1off.noiseoff.tangle autoMaximize -int 0
+defaults write pro.1off.tile autoMaximize -int 0
 ```
 
-## Repeat the last Rectangle action when moving to another display
+## Repeat the last 1off.tile action when moving to another display
 
-By default, moving a window to the next, previous, or a specific display keeps the spot it had on the source display (Settings > Behavior > "Keep window position when moving across displays"). Enable this to replay the last Rectangle action on the destination display instead, when there is one: a window that was snapped to the left half of the source display is snapped to the left half of the destination display, so it is resized to match the new display rather than keeping its size. With "Keep window position" turned off, a window with no action to replay is mapped proportionally from the source display to the destination display instead of being centered. This is off by default.
+By default, moving a window to the next, previous, or a specific display keeps the spot it had on the source display (Settings > Behavior > "Keep window position when moving across displays"). Enable this to replay the last 1off.tile action on the destination display instead, when there is one: a window that was snapped to the left half of the source display is snapped to the left half of the destination display, so it is resized to match the new display rather than keeping its size. With "Keep window position" turned off, a window with no action to replay is mapped proportionally from the source display to the destination display instead of being centered. This is off by default.
 
 ```bash
-defaults write pro.1off.noiseoff.tangle attemptMatchOnNextPrevDisplay -int 1
+defaults write pro.1off.tile attemptMatchOnNextPrevDisplay -int 1
 ```
 
 To disable it again:
 
 ```bash
-defaults write pro.1off.noiseoff.tangle attemptMatchOnNextPrevDisplay -int 2
+defaults write pro.1off.tile attemptMatchOnNextPrevDisplay -int 2
 ```
 
 ## Offset cycling position when overlapping another window
@@ -754,19 +754,19 @@ defaults write pro.1off.noiseoff.tangle attemptMatchOnNextPrevDisplay -int 2
 When cycling through grid positions (sixths, eighths, ninths, twelfths, sixteenths, or quarters with quadrant cycling mode), the target position may land exactly on top of another window, hiding it completely. Enable this to apply a small offset when an overlap is detected, so you can see there's a window underneath.
 
 ```bash
-defaults write pro.1off.noiseoff.tangle cyclingOverlapOffset -bool true
+defaults write pro.1off.tile cyclingOverlapOffset -bool true
 ```
 
 The default offset is 11pt. To customize the offset size:
 
 ```bash
-defaults write pro.1off.noiseoff.tangle cyclingOverlapOffsetSize -float 16
+defaults write pro.1off.tile cyclingOverlapOffsetSize -float 16
 ```
 
 By default, only one cascade layer is shown (the original window plus one offset). To allow more layers:
 
 ```bash
-defaults write pro.1off.noiseoff.tangle cyclingOverlapMaxCascade -int 3
+defaults write pro.1off.tile cyclingOverlapMaxCascade -int 3
 ```
 
 ## Show a badge with the stacked windows when hovering over a grid corner
@@ -774,7 +774,7 @@ defaults write pro.1off.noiseoff.tangle cyclingOverlapMaxCascade -int 3
 When multiple windows are stacked at the same grid position, resting the cursor on that position's top-left corner shows a small badge with the stack count and a list of the window names. Clicking a name brings that window forward.
 
 ```bash
-defaults write pro.1off.noiseoff.tangle stackBadge -bool true
+defaults write pro.1off.tile stackBadge -bool true
 ```
 
 ## Move windows that can't fill the snap area to the edge
@@ -782,30 +782,30 @@ defaults write pro.1off.noiseoff.tangle stackBadge -bool true
 Some windows can't be resized to fill a snap area — either because they're a fixed size, or because they're resizable but have a maximum size or a fixed aspect ratio (FaceTime is a common example). By default such a window aligns to the snap area's screen edge(s): a right-half snap anchors flush right, a corner snap anchors into the corner, and the window stays centered on any axis it can't fill. To choose a different behavior:
 
 ```bash
-defaults write pro.1off.noiseoff.tangle moveFixedSizeToEdge -int 1  # align edges and corners (default)
-defaults write pro.1off.noiseoff.tangle moveFixedSizeToEdge -int 2  # align corners only, center halves/sides
-defaults write pro.1off.noiseoff.tangle moveFixedSizeToEdge -int 3  # center within the snap area
-defaults write pro.1off.noiseoff.tangle moveFixedSizeToEdge -int 4  # keep windows at the snap area's top-left
+defaults write pro.1off.tile moveFixedSizeToEdge -int 1  # align edges and corners (default)
+defaults write pro.1off.tile moveFixedSizeToEdge -int 2  # align corners only, center halves/sides
+defaults write pro.1off.tile moveFixedSizeToEdge -int 3  # center within the snap area
+defaults write pro.1off.tile moveFixedSizeToEdge -int 4  # keep windows at the snap area's top-left
 ```
 
 Mode `4` keeps constrained windows at the snap area's top-left. For video windows such as IINA, this keeps left/right snaps top-aligned as you cycle through sizes.
 
-Narrower windows stay at the snap area's left edge, even for right-side snaps. Gaps still apply, and Rectangle may shift the window to keep it on screen.
+Narrower windows stay at the snap area's left edge, even for right-side snaps. Gaps still apply, and 1off.tile may shift the window to keep it on screen.
 
-Restart Rectangle after changing this preference. To restore the default:
+Restart 1off.tile after changing this preference. To restore the default:
 
 ```bash
-defaults delete pro.1off.noiseoff.tangle moveFixedSizeToEdge
+defaults delete pro.1off.tile moveFixedSizeToEdge
 ```
 
 ## Apps using native resize during window animations
 
-Certain applications (such as IINA) enforce aspect ratios or custom constraints asynchronously when resized. During direct window animations, continuous intermediate frame adjustments can fight with the application's internal aspect-ratio corrections. For apps in this list, Rectangle resizes the window once natively, allows the animation duration for the app to asynchronously settle its aspect ratio, and then aligns the final achieved size using a position-only write.
+Certain applications (such as IINA) enforce aspect ratios or custom constraints asynchronously when resized. During direct window animations, continuous intermediate frame adjustments can fight with the application's internal aspect-ratio corrections. For apps in this list, 1off.tile resizes the window once natively, allows the animation duration for the app to asynchronously settle its aspect ratio, and then aligns the final achieved size using a position-only write.
 
 The default list contains IINA (`com.colliderli.iina`). You can configure this list of bundle IDs:
 
 ```bash
-defaults write pro.1off.noiseoff.tangle directAnimationNativeResizeApps -string "[\"com.colliderli.iina\", \"org.videolan.vlc\"]"
+defaults write pro.1off.tile directAnimationNativeResizeApps -string "[\"com.colliderli.iina\", \"org.videolan.vlc\"]"
 ```
 
 ## Hide the Layout Helper close button
@@ -813,11 +813,11 @@ defaults write pro.1off.noiseoff.tangle directAnimationNativeResizeApps -string 
 When Layout Helper is enabled, its window chooser shows a close button in the corner. The chooser can always be dismissed with Escape or by clicking outside it, so the button can be hidden:
 
 ```bash
-defaults write pro.1off.noiseoff.tangle layoutHelperCloseButton -bool false
+defaults write pro.1off.tile layoutHelperCloseButton -bool false
 ```
 
-Restart Rectangle after changing this preference. To restore the default:
+Restart 1off.tile after changing this preference. To restore the default:
 
 ```bash
-defaults delete pro.1off.noiseoff.tangle layoutHelperCloseButton
+defaults delete pro.1off.tile layoutHelperCloseButton
 ```

@@ -1,13 +1,13 @@
 ---
 name: Feature idea
-about: Please use the Discussions tab to share a feature idea ⬆️
+about: Suggest an improvement to 1off.tile
 title: ''
 labels: 'enhancement'
 assignees: ''
-contact_links:
-  - name: Rectangle Discussions
-    url: https://github.com/rxhanson/Rectangle/discussions
-    about: Please discuss feature ideas here.
 ---
 
-Feature ideas are now kept in the [discussions tab](https://github.com/rxhanson/Rectangle/discussions). Please create an issue there, not here.
+What problem are you trying to solve?
+
+What behavior would you expect from 1off.tile?
+
+Check the roadmap (`docs/ROADMAP.md`) and existing issues before opening a new request.

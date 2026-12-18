@@ -241,7 +241,7 @@ class ShortcutManager {
 
         // Mission Control leaves the previous app frontmost, so a shortcut would
         // move the window behind the overview and distort its thumbnail (#1739).
-        // Opt out with: defaults write com.knollsoft.Rectangle ignoreShortcutsInMissionControl -bool false
+        // Opt out with: defaults write pro.1off.tile ignoreShortcutsInMissionControl -bool false
         if parameters.source == .keyboardShortcut,
            ignoreShortcutsInMissionControlProvider(),
            missionControlActiveProvider() {

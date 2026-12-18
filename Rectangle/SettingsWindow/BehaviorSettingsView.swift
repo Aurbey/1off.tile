@@ -278,19 +278,19 @@ struct BehaviorSettingsView: View {
                 }
             }
             
-            // MARK: - Todo Mode
+            // MARK: - Pin Mode
             Section {
                 CustomDisclosureGroup {
                     VStack(alignment: .leading, spacing: 12) {
                         Divider()
                         
-                        Toggle("Show Todo Mode in menu", isOn: $viewModel.todoEnabled)
+                        Toggle("Show Pin Mode in menu", isOn: $viewModel.todoEnabled)
                         
                         // Dynamically show/hide the controls based on toggle state
                         if viewModel.todoEnabled {
                             VStack(alignment: .leading, spacing: 10) {
                                 HStack {
-                                    Text("Todo app width")
+                                    Text("Pinned app width")
                                     Spacer()
                                     HStack(spacing: 4) {
                                         TextField("", value: $viewModel.todoSidebarWidth, format: .number)
@@ -308,7 +308,7 @@ struct BehaviorSettingsView: View {
                                 }
                                 
                                 HStack {
-                                    Text("Todo side")
+                                    Text("Pinned side")
                                     Spacer()
                                     Picker("", selection: $viewModel.todoSidebarSide) {
                                         Text(TodoSidebarSide.left.title).tag(TodoSidebarSide.left)
@@ -319,7 +319,7 @@ struct BehaviorSettingsView: View {
                                 }
                                 
                                 HStack {
-                                    Text("Toggle Todo")
+                                    Text("Toggle Pin Mode")
                                     Spacer()
                                     MASShortcutViewRepresentable(
                                         defaultsKey: TodoManager.toggleDefaultsKey,
@@ -330,7 +330,7 @@ struct BehaviorSettingsView: View {
                                 }
                                 
                                 HStack {
-                                    Text("Reflow Todo")
+                                    Text("Reflow Pinned App")
                                     Spacer()
                                     MASShortcutViewRepresentable(
                                         defaultsKey: TodoManager.reflowDefaultsKey,
@@ -346,7 +346,7 @@ struct BehaviorSettingsView: View {
                     .padding(.leading, 12)
                 } label: {
                     HStack(spacing: 6) {
-                        Label("Todo Mode", systemImage: "list.bullet.rectangle.portrait")
+                        Label("Pin Mode", systemImage: "list.bullet.rectangle.portrait")
                         
                         Button(action: { showTodoInfoPopover.toggle() }) {
                             Image(systemName: "info.circle")
@@ -444,7 +444,7 @@ struct BehaviorSettingsView: View {
     }
 }
 
-// MARK: - Todo Mode Info Popover View
+// MARK: - Pin Mode Info Popover View
 struct TodoModeInfoView: View {
     // Structural data wrapper to hold LocalizedStringKey
     private struct Step: Identifiable {
@@ -454,14 +454,14 @@ struct TodoModeInfoView: View {
     }
 
     private let steps: [Step] = [
-        Step(id: 1, number: "1.", text: "Bring your chosen todo application frontmost"),
-        Step(id: 2, number: "2.", text: "In the NoiseOFF.tangle menu, select\n\"Use [Application] as Todo App\""),
-        Step(id: 3, number: "3.", text: "In the NoiseOFF.tangle menu, enable Todo Mode.")
+        Step(id: 1, number: "1.", text: "Bring the app you want to pin to the front."),
+        Step(id: 2, number: "2.", text: "In the 1off.tile menu, select\n\"Use [Application] as Pinned App\""),
+        Step(id: 3, number: "3.", text: "In the 1off.tile menu, enable Pin Mode.")
     ]
 
     var body: some View {
         VStack(spacing: 16) {
-            Text("About Todo Mode")
+            Text("About Pin Mode")
                 .font(.title2)
                 .bold()
 
@@ -470,7 +470,7 @@ struct TodoModeInfoView: View {
                 .scaledToFit()
                 .frame(width: 56, height: 56)
 
-            Text("Keep a chosen application visible on the right side of your primary screen at all times")
+            Text("Reserve space for one app on your primary display. Other window actions use the remaining space.")
                 .multilineTextAlignment(.center)
                 .font(.subheadline)
                 .foregroundColor(.secondary)
@@ -494,7 +494,7 @@ struct TodoModeInfoView: View {
             .background(Color(NSColor.controlBackgroundColor))
             .cornerRadius(8)
 
-            Text("While in Todo Mode, you can refresh the Todo Mode layout by selecting \"Reflow Todo\" in the NoiseOFF.tangle menu or executing the associated keyboard shortcut.")
+            Text("While in Pin Mode, you can refresh the Pin Mode layout by selecting \"Reflow Pinned App\" in the 1off.tile menu or executing the associated keyboard shortcut.")
                 .font(.caption)
                 .foregroundColor(.secondary)
                 .multilineTextAlignment(.leading)

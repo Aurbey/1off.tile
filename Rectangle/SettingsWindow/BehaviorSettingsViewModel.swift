@@ -99,7 +99,7 @@ final class BehaviorSettingsViewModel {
         }
     }
     
-    // MARK: - Todo Mode Settings
+    // MARK: - Pin Mode Settings
     var todoEnabled: Bool {
         didSet {
             Defaults.todo.enabled = todoEnabled
@@ -343,7 +343,7 @@ final class BehaviorSettingsViewModel {
         if enabled && !TitleBarManager.systemSettingDisabled {
             let openSettings = String(localized: "Open System Settings")
             let conflictTitleText = String(localized: "Conflict with system setting")
-            let conflictDescriptionText = String(localized: "To let NoiseOFF.tangle manage the title bar double click functionality, you need to disable the corresponding macOS setting.")
+            let conflictDescriptionText = String(localized: "To let 1off.tile manage the title bar double click functionality, you need to disable the corresponding macOS setting.")
             let closeText = String(localized: "Close")
             
             Task {
@@ -373,7 +373,7 @@ final class BehaviorSettingsViewModel {
         Notification.Name.windowSnapping.post(object: false)
         let savePanel = NSSavePanel()
         savePanel.allowedContentTypes = [.json]
-        savePanel.nameFieldStringValue = "NoiseOFF.tangleConfig"
+        savePanel.nameFieldStringValue = "1off.tileConfig"
         
         if savePanel.runModal() == .OK, let url = savePanel.url {
             do {

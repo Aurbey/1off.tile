@@ -1,4 +1,4 @@
-name: NoiseOFF build and test
+name: 1off.tile CI
 
 on:
   push:
@@ -25,20 +25,22 @@ jobs:
         run: |
           xcodebuild -project Rectangle.xcodeproj -scheme Rectangle \
             -configuration Test -destination 'platform=macOS,arch=arm64' \
-            -derivedDataPath "$RUNNER_TEMP/noiseoff-debug" \
-            -clonedSourcePackagesDirPath "$RUNNER_TEMP/noiseoff-packages" \
+            -derivedDataPath "$PWD/.build.noindex" \
+            -clonedSourcePackagesDirPath "$PWD/.build/SourcePackages" \
             -parallel-testing-enabled NO test
 
       - name: Build and verify Release DMG
         run: |
           xcodebuild -project Rectangle.xcodeproj -scheme Rectangle \
             -configuration Release -destination 'generic/platform=macOS' \
-            -derivedDataPath "$RUNNER_TEMP/noiseoff-release" \
-            -clonedSourcePackagesDirPath "$RUNNER_TEMP/noiseoff-packages" build
-          app="$RUNNER_TEMP/noiseoff-release/Build/Products/Release/NoiseOFF.tangle.app"
+            -derivedDataPath "$PWD/.build.noindex" \
+            -clonedSourcePackagesDirPath "$PWD/.build/SourcePackages" ONLY_ACTIVE_ARCH=NO build
+          app="$PWD/.build.noindex/Build/Products/Release/1off.tile.app"
+          lipo "$app/Contents/MacOS/1off.tile" -verify_arch arm64
+          lipo "$app/Contents/MacOS/1off.tile" -verify_arch x86_64
           plist="$app/Contents/Info.plist"
-          test "$(/usr/libexec/PlistBuddy -c 'Print :CFBundleIdentifier' "$plist")" = pro.1off.noiseoff.tangle
-          test "$(/usr/libexec/PlistBuddy -c 'Print :CFBundleURLTypes:0:CFBundleURLSchemes:0' "$plist")" = noiseoff-tangle
+          test "$(/usr/libexec/PlistBuddy -c 'Print :CFBundleIdentifier' "$plist")" = pro.1off.tile
+          test "$(/usr/libexec/PlistBuddy -c 'Print :CFBundleURLTypes:0:CFBundleURLSchemes:0' "$plist")" = oneoff-tile
           scripts/package-dmg.sh \
             "$app" \
-            "$RUNNER_TEMP/NoiseOFF.tangle.dmg"
+            "$RUNNER_TEMP/1off.tile.dmg"

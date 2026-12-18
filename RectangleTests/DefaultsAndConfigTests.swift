@@ -220,32 +220,23 @@ class DefaultsExportTests: XCTestCase {
 
 final class SettingsLabelLocalizationTests: XCTestCase {
 
-    // These Settings labels used to be plain literals, so they stayed English in every language.
-    func testSettingsOnlyLabelsHaveSimplifiedChineseTranslations() throws {
-        let path = try XCTUnwrap(Bundle.main.path(forResource: "zh-Hans", ofType: "lproj"))
-        let zhHans = try XCTUnwrap(Bundle(path: path))
-        for key in ["Extra", "Ninths (3x3)", "Twelfths (3x4)", "Sixteenths (4x4)"] {
-            let value = zhHans.localizedString(forKey: key, value: nil, table: "Localizable")
-            XCTAssertNotEqual(value, key, "\(key) has no zh-Hans translation")
+    func testAppOffersEnglishOnly() {
+        XCTAssertEqual(Bundle.main.developmentLocalization, "en")
+        XCTAssertEqual(Set(Bundle.main.localizations).subtracting(["Base"]), ["en"])
+    }
+
+    func testUnsupportedLanguagesFallBackToEnglish() {
+        for language in ["zh-Hans", "zh-Hant", "ja", "ru"] {
+            let languages = Bundle.preferredLocalizations(from: Bundle.main.localizations.filter { $0 != "Base" }, forPreferences: [language])
+            XCTAssertEqual(languages.first, "en")
         }
     }
 
-    func testSettingsOnlyLabelsHaveTraditionalChineseTranslations() throws {
-        let path = try XCTUnwrap(Bundle.main.path(forResource: "zh-Hant", ofType: "lproj"))
-        let zhHant = try XCTUnwrap(Bundle(path: path))
-        for key in ["Extra", "Ninths (3x3)", "Twelfths (3x4)", "Sixteenths (4x4)"] {
-            let value = zhHant.localizedString(forKey: key, value: nil, table: "Localizable")
-            XCTAssertNotEqual(value, key, "\(key) has no zh-Hant translation")
-        }
-    }
-
-    func testSettingsOnlyLabelsHaveJapaneseTranslations() throws {
-        let path = try XCTUnwrap(Bundle.main.path(forResource: "ja", ofType: "lproj"))
-        let ja = try XCTUnwrap(Bundle(path: path))
-        for key in ["Extra", "Ninths (3x3)", "Twelfths (3x4)", "Sixteenths (4x4)"] {
-            let value = ja.localizedString(forKey: key, value: nil, table: "Localizable")
-            XCTAssertNotEqual(value, key, "\(key) has no ja translation")
-        }
+    func testURLPromptPreservesBothArguments() {
+        let action = "left-half"
+        let bundleId = "org.example.editor"
+        let prompt = String(localized: "An external source asked 1off.tile to perform \"\(action)\" on app bundle id \"\(bundleId)\". Allow?")
+        XCTAssertEqual(prompt, "An external source asked 1off.tile to perform \"left-half\" on app bundle id \"org.example.editor\". Allow?")
     }
 
     func testSettingsDisplayNamesKeepTheirEnglishText() {
@@ -259,13 +250,13 @@ final class BundleIdentityTests: XCTestCase {
 
     func testHostedTestsHaveTheirOwnPersistentPreferencesDomain() throws {
         let domain = try XCTUnwrap(Bundle.main.bundleIdentifier)
-        XCTAssertEqual(domain, "pro.1off.noiseoff.tangle.test-host")
+        XCTAssertEqual(domain, "pro.1off.tile.test-host")
         let defaults = UserDefaults.standard
         let key = "test-host-probe-\(UUID().uuidString)"
         defer { defaults.removeObject(forKey: key) }
         defaults.set(true, forKey: key)
         XCTAssertEqual(defaults.persistentDomain(forName: domain)?[key] as? Bool, true)
-        XCTAssertNil(defaults.persistentDomain(forName: "pro.1off.noiseoff.tangle")?[key])
+        XCTAssertNil(defaults.persistentDomain(forName: "pro.1off.tile")?[key])
     }
 
     func testExportedConfigUsesTheAppBundleIdentifier() throws {
@@ -276,7 +267,7 @@ final class BundleIdentityTests: XCTestCase {
 
     func testOnlyTheForkURLSchemeIsRegistered() throws {
         let urlTypes = try XCTUnwrap(Bundle.main.object(forInfoDictionaryKey: "CFBundleURLTypes") as? [[String: Any]])
-        XCTAssertEqual(urlTypes.flatMap { $0["CFBundleURLSchemes"] as? [String] ?? [] }, ["noiseoff-tangle-test"])
+        XCTAssertEqual(urlTypes.flatMap { $0["CFBundleURLSchemes"] as? [String] ?? [] }, ["oneoff-tile-test"])
     }
 
     func testTheUpstreamUpdateFeedIsNotConfigured() {

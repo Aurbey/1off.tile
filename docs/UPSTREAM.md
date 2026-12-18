@@ -1,7 +1,8 @@
 # Sync with Rectangle
 
-`origin` is [Aurbey/NoiseOFF.tangle](https://github.com/Aurbey/NoiseOFF.tangle).
+The product remote (`origin`) is [Aurbey/1off.tile](https://github.com/Aurbey/1off.tile).
 `upstream` is [rxhanson/Rectangle](https://github.com/rxhanson/Rectangle).
+1off.tile 0.0.1 (1) is based on [Rectangle 2.0.6](https://github.com/rxhanson/Rectangle/releases/tag/v2.0.6), compatibility build `113`. The compatibility build is independent of the product version.
 
 - `main`: product and default branch.
 - `upstream-sync`: exact mirror of upstream's `main`; no fork commits.
@@ -14,4 +15,4 @@
 4. Create `integration/rectangle-vX.Y.Z` from `main`. Merge an explicit upstream tag or commit with `git merge --no-ff --no-commit <ref>`; inspect conflicts, dependencies, app identity, signing, preference isolation and update behavior. Build and test before opening a PR into `main`.
 5. Do not force-push or push to the upstream repository. Publish only verified refs explicitly. Keep the original MIT license and copyright notices.
 
-The fork's CI tests pushes and PRs targeting `main`. It does not publish releases.
+The `1off.tile CI` workflow tests pushes to `main` and pull requests targeting `main`. It does not publish releases or upload the test DMG.

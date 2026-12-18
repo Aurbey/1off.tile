@@ -7,8 +7,10 @@ assignees: ''
 
 ---
 
+Do not post security vulnerabilities here. Follow SECURITY.md for private reporting.
+
 - [ ] This is a new bug that hasn't been documented in a closed issue or in the Readme.
 
 macOS version:
-Rectangle version:
-Logs if applicable (In Rectangle menu, hold option, "View Logging..."): 
+1off.tile version and build:
+Logs if applicable (hold Option in the 1off.tile menu, then select “View Logging…”):

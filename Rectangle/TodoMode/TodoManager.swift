@@ -267,7 +267,7 @@ class TodoManager {
         corrected.origin.y = max(corrected.minY, visibleFrame.minY)
         guard corrected.origin != achieved.origin else { return }
 
-        Logger.log("Todo window kept \(achieved.size.debugDescription) instead of \(zone.size.debugDescription), moving it to \(corrected.origin.debugDescription)")
+        Logger.log("Pinned window kept \(achieved.size.debugDescription) instead of \(zone.size.debugDescription), moving it to \(corrected.origin.debugDescription)")
         todoWindow.setImmediateFrame(corrected, from: achieved, sizeFirst: false)
     }
     
@@ -379,9 +379,9 @@ struct AppShortcutConflict {
     private static func displayName(forDefaultsKey defaultsKey: String) -> String {
         switch defaultsKey {
         case TodoManager.toggleDefaultsKey:
-            return String(localized: "Toggle Todo")
+            return String(localized: "Toggle Pin Mode")
         case TodoManager.reflowDefaultsKey:
-            return String(localized: "Reflow Todo")
+            return String(localized: "Reflow Pinned App")
         case StackBadgeManager.toggleDefaultsKey:
             return String(localized: "Toggle stacked window badge")
         default:
@@ -427,8 +427,8 @@ enum TodoSidebarSide: Int, CaseIterable {
     var title: String {
         switch self {
         // Own keys: "Left" and "Right" alone name the Left/Right Half actions.
-        case .left: return String(localized: "Todo Side Left", defaultValue: "Left", comment: "Todo side option: the Todo app sits on the left side of the screen")
-        case .right: return String(localized: "Todo Side Right", defaultValue: "Right", comment: "Todo side option: the Todo app sits on the right side of the screen")
+        case .left: return String(localized: "Pin Side Left", defaultValue: "Left", comment: "Pinned side option: the pinned app sits on the left side of the screen")
+        case .right: return String(localized: "Pin Side Right", defaultValue: "Right", comment: "Pinned side option: the pinned app sits on the right side of the screen")
         }
     }
 }
@@ -445,13 +445,13 @@ enum TodoSidebarWidthUnit: Int, CaseIterable, CustomStringConvertible {
     }
 }
 
-/// Reflows Todo mode after the display configuration changes (#764).
+/// Reflows Pin Mode after the display configuration changes (#764).
 ///
 /// Connecting or disconnecting a display, or changing an arrangement or a
 /// resolution, posts a burst of screen-parameter notifications, after which
 /// the Todo window tends to sit on the wrong display or at the wrong size.
-/// Once the burst settles, the reflow the Reflow Todo command performs runs,
-/// without bringing the Todo window forward. Nothing happens while Todo mode
+/// Once the burst settles, the reflow the Reflow Pinned App command performs runs,
+/// without bringing the Todo window forward. Nothing happens while Pin Mode
 /// is off, and nothing happens for notifications that leave the layout as it
 /// was at the last reflow.
 final class TodoDisplayChangeReflow {

@@ -53,9 +53,9 @@ enum MacTilingDefaults: String {
     private static func resolveStandardTilingConflict() {
         let result = AlertUtil.threeButtonAlert(
             question: String(localized: "Conflict with macOS tiling"),
-            text: String(localized: "Drag to screen edge tiling is enabled in both NoiseOFF.tangle and macOS."),
+            text: String(localized: "Drag to screen edge tiling is enabled in both 1off.tile and macOS."),
             buttonOneText: String(localized: "Disable in macOS"),
-            buttonTwoText: String(localized: "Disable in NoiseOFF.tangle"),
+            buttonTwoText: String(localized: "Disable in 1off.tile"),
             buttonThreeText: String(localized: "Dismiss"))
         switch result {
         case .alertFirstButtonReturn:
@@ -73,7 +73,7 @@ enum MacTilingDefaults: String {
             Notification.Name.windowSnapping.post(object: false)
 
             let result = AlertUtil.twoButtonAlert(
-                question: String(localized: "Tiling in NoiseOFF.tangle has been disabled"),
+                question: String(localized: "Tiling in 1off.tile has been disabled"),
                 text: String(localized: "To adjust macOS tiling, go to System Settings → Desktop & Dock → Windows"),
                 cancelText: String(localized: "Open System Settings"))
             if result == .alertSecondButtonReturn {

@@ -11,8 +11,21 @@
 | 0.0.7 | Performance & Quality |
 | 0.1.0 | MVP |
 
+This is the 1off.tile development roadmap, not a list of released features.
+Version 0.0.1 is available only as a local build from source.
+
 Product work starts from `main`. Upstream changes are reviewed separately
 on integration branches. Versions after 0.0.1 are planned, not implemented.
 
-Open manual checks for 0.0.1: launch at next macOS sign-in and menu bar icon
-appearance before and while its menu is open.
+## Future research (no version assigned)
+
+- Pin Mode: study Rectangle Pro's publicly documented behavior and compare it with the current app-side space reservation. Evaluate whether an opt-in always-on-top mode is feasible with supported macOS APIs; no always-on-top behavior is promised in 0.0.1.
+- Native CLI: explore a supported command-line interface for window management.
+- MCP: explore a permissioned local interface for compatible clients.
+- Review additional interface languages after MVP stabilization.
+
+## Open 0.0.1 validation
+
+- Configuration import has not been manually verified.
+- Text is clipped in the authorization window.
+- Launch at the next macOS sign-in remains unverified.

@@ -105,12 +105,12 @@ extension Defaults {
         if let bundleID = Bundle.main.bundleIdentifier,
            let supportURL = getSupportDir()?.appendingPathComponent(bundleID, isDirectory: true) {
             
-            let configURL = supportURL.appendingPathComponent("NoiseOFF.tangleConfig.json")
+            let configURL = supportURL.appendingPathComponent("1off.tileConfig.json")
                         
             let exists = try? configURL.checkResourceIsReachable()
             if exists == true {
                 // Defense-in-depth: any process running as this user can drop
-                // a NoiseOFF.tangleConfig.json in Application Support and have it
+                // a 1off.tileConfig.json in Application Support and have it
                 // silently applied on next launch, overwriting shortcuts and
                 // defaults. Require the user to confirm before loading.
                 //
@@ -132,16 +132,16 @@ extension Defaults {
                 
                 guard isSafe else {
                     AlertUtil.oneButtonAlert(
-                        question: "Refused to load NoiseOFF.tangleConfig.json",
-                        text: "The configuration file at \(path) is a symlink or world-writable. NoiseOFF.tangle has refused to load it. Remove the file or fix its permissions and try again."
+                        question: "Refused to load 1off.tileConfig.json",
+                        text: "The configuration file at \(path) is a symlink or world-writable. 1off.tile has refused to load it. Remove the file or fix its permissions and try again."
                     )
                     try? fm.removeItem(at: configURL)
                     return
                 }
                 
                 let response = AlertUtil.twoButtonAlert(
-                    question: "Apply NoiseOFF.tangle configuration?",
-                    text: "A configuration file was found at \(path). Applying it will overwrite your current NoiseOFF.tangle shortcuts and preferences. Apply now?",
+                    question: "Apply 1off.tile configuration?",
+                    text: "A configuration file was found at \(path). Applying it will overwrite your current 1off.tile shortcuts and preferences. Apply now?",
                     confirmText: "Apply",
                     cancelText: "Discard"
                 )
@@ -152,14 +152,14 @@ extension Defaults {
                 
                 load(fileUrl: configURL)
                 do {
-                    let newFilename = "NoiseOFF.tangleConfig\(timestamp()).json"
+                    let newFilename = "1off.tileConfig\(timestamp()).json"
                     
                     try fm.moveItem(atPath: configURL.path, toPath: supportURL.appendingPathComponent(newFilename).path)
                 } catch {
                     do {
                         try fm.removeItem(at: configURL)
                     } catch {
-                        AlertUtil.oneButtonAlert(question: "Error after loading from Support Dir", text: "Unable to rename/remove NoiseOFF.tangleConfig.json from \(supportURL) after loading.")
+                        AlertUtil.oneButtonAlert(question: "Error after loading from Support Dir", text: "Unable to rename/remove 1off.tileConfig.json from \(supportURL) after loading.")
                     }
                 }
             }

@@ -61,8 +61,8 @@ enum LayoutHelperCapturePermission {
             if !granted {
                 let url = URL(string: "x-apple.systempreferences:com.apple.preference.security?Privacy_ScreenCapture")!
                 if !NSWorkspace.shared.open(url) {
-                    AlertUtil.oneButtonAlert(question: String(localized: "Enable Screen Recording for NoiseOFF.tangle"),
-                                             text: String(localized: "Enable NoiseOFF.tangle in System Settings → Privacy & Security → Screen & System Audio Recording."))
+                    AlertUtil.oneButtonAlert(question: String(localized: "Enable Screen Recording for 1off.tile"),
+                                             text: String(localized: "Enable 1off.tile in System Settings → Privacy & Security → Screen & System Audio Recording."))
                 }
             }
         }
