@@ -257,20 +257,26 @@ final class SettingsLabelLocalizationTests: XCTestCase {
 
 final class BundleIdentityTests: XCTestCase {
 
-    func testAppUsesAnIndependentBundleIdentifier() {
-        // Keep preferences and Accessibility authorization separate from Rectangle.
-        XCTAssertEqual(Bundle.main.bundleIdentifier, "pro.1off.noiseoff.tangle")
+    func testHostedTestsHaveTheirOwnPersistentPreferencesDomain() throws {
+        let domain = try XCTUnwrap(Bundle.main.bundleIdentifier)
+        XCTAssertEqual(domain, "pro.1off.noiseoff.tangle.test-host")
+        let defaults = UserDefaults.standard
+        let key = "test-host-probe-\(UUID().uuidString)"
+        defer { defaults.removeObject(forKey: key) }
+        defaults.set(true, forKey: key)
+        XCTAssertEqual(defaults.persistentDomain(forName: domain)?[key] as? Bool, true)
+        XCTAssertNil(defaults.persistentDomain(forName: "pro.1off.noiseoff.tangle")?[key])
     }
 
     func testExportedConfigUsesTheAppBundleIdentifier() throws {
         let json = try XCTUnwrap(Defaults.encoded())
         let config = try XCTUnwrap(Defaults.convert(jsonString: json))
-        XCTAssertEqual(config.bundleId, "pro.1off.noiseoff.tangle")
+        XCTAssertEqual(config.bundleId, Bundle.main.bundleIdentifier)
     }
 
     func testOnlyTheForkURLSchemeIsRegistered() throws {
         let urlTypes = try XCTUnwrap(Bundle.main.object(forInfoDictionaryKey: "CFBundleURLTypes") as? [[String: Any]])
-        XCTAssertEqual(urlTypes.flatMap { $0["CFBundleURLSchemes"] as? [String] ?? [] }, ["noiseoff-tangle"])
+        XCTAssertEqual(urlTypes.flatMap { $0["CFBundleURLSchemes"] as? [String] ?? [] }, ["noiseoff-tangle-test"])
     }
 
     func testTheUpstreamUpdateFeedIsNotConfigured() {

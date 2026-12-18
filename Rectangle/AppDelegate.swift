@@ -38,6 +38,7 @@ class AppDelegate: NSObject, NSApplicationDelegate {
     }
     
     func applicationDidFinishLaunching(_ aNotification: Notification) {
+        #if !NOISEOFF_TEST_HOST
         Defaults.loadFromSupportDir()
         migrateShowEighthsInMenu()
 
@@ -80,6 +81,7 @@ class AppDelegate: NSObject, NSApplicationDelegate {
         prevActiveAppObservation = NSWorkspace.shared.observe(\.frontmostApplication, options: .old) { workspace, change in
             self.prevActiveApp = change.oldValue ?? nil
         }
+        #endif
     }
     
     func checkVersion() {

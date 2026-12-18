@@ -23,7 +23,7 @@
 		<dict>
 			<key>CFBundleURLSchemes</key>
 			<array>
-				<string>noiseoff-tangle</string>
+				<string>$(PRODUCT_URL_SCHEME)</string>
 			</array>
 		</dict>
 	</array>

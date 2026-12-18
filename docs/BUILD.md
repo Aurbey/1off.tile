@@ -49,10 +49,12 @@ Use the same build command with `-configuration Release` and
 with `codesign --verify --deep --strict`. A local ad-hoc signature is
 suitable for this Mac's testing, not for distribution or notarization.
 
-Run the shared scheme's XCTest target with the same project and package
-cache, a separate local derived-data directory, and the `test` action.
-The tests write temporary preference values; do not run them alongside
-manual preference or window-placement measurements.
+Run XCTest with the shared scheme (Product > Test), or use the `test`
+action with `-configuration Test` and a separate local derived-data
+directory. The test host uses its own bundle identifier and preference
+domain, including for Cocoa bindings that use standard defaults. It does
+not start the window manager or request Accessibility at launch. Debug and
+Release keep the production bundle identifier and URL scheme.
 
 To verify local packaging, pass the signed Release app and a new output
 path to `scripts/package-dmg.sh`. The script stages only the app and

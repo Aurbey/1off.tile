@@ -21,10 +21,10 @@ jobs:
         with:
           persist-credentials: false
 
-      - name: Test Debug
+      - name: Test with isolated preferences
         run: |
           xcodebuild -project Rectangle.xcodeproj -scheme Rectangle \
-            -configuration Debug -destination 'platform=macOS,arch=arm64' \
+            -configuration Test -destination 'platform=macOS,arch=arm64' \
             -derivedDataPath "$RUNNER_TEMP/noiseoff-debug" \
             -clonedSourcePackagesDirPath "$RUNNER_TEMP/noiseoff-packages" \
             -parallel-testing-enabled NO test
@@ -35,6 +35,10 @@ jobs:
             -configuration Release -destination 'generic/platform=macOS' \
             -derivedDataPath "$RUNNER_TEMP/noiseoff-release" \
             -clonedSourcePackagesDirPath "$RUNNER_TEMP/noiseoff-packages" build
+          app="$RUNNER_TEMP/noiseoff-release/Build/Products/Release/NoiseOFF.tangle.app"
+          plist="$app/Contents/Info.plist"
+          test "$(/usr/libexec/PlistBuddy -c 'Print :CFBundleIdentifier' "$plist")" = pro.1off.noiseoff.tangle
+          test "$(/usr/libexec/PlistBuddy -c 'Print :CFBundleURLTypes:0:CFBundleURLSchemes:0' "$plist")" = noiseoff-tangle
           scripts/package-dmg.sh \
-            "$RUNNER_TEMP/noiseoff-release/Build/Products/Release/NoiseOFF.tangle.app" \
+            "$app" \
             "$RUNNER_TEMP/NoiseOFF.tangle.dmg"
