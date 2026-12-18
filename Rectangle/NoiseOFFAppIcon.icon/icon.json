@@ -21,11 +21,11 @@
       "specular": "inside",
       "shadow": {
         "kind": "neutral",
-        "opacity": 0.12
+        "opacity": 0.28
       },
       "translucency": {
-        "enabled": false,
-        "value": 0
+        "enabled": true,
+        "value": 0.1
       },
       "layers": [
         {
@@ -41,7 +41,9 @@
             },
             {
               "appearance": "tinted",
-              "value": "automatic"
+              "value": {
+                "solid": "extended-gray:0.98000,1.00000"
+              }
             }
           ],
           "glass": true
@@ -59,7 +61,9 @@
             },
             {
               "appearance": "tinted",
-              "value": "automatic"
+              "value": {
+                "solid": "extended-gray:0.98000,1.00000"
+              }
             }
           ],
           "glass": true
@@ -77,12 +81,20 @@
             },
             {
               "appearance": "tinted",
-              "value": "automatic"
+              "value": {
+                "solid": "extended-gray:0.98000,1.00000"
+              }
             }
           ],
           "glass": true
         }
-      ]
+      ],
+      "blur-material": 0.14,
+      "refractivity": {
+        "depth": 0.21,
+        "enabled": true,
+        "strength": 0.24
+      }
     }
   ],
   "supported-platforms": {
@@ -91,6 +103,7 @@
     ]
   },
   "features": [
+    "refractivity",
     "specular-location"
   ]
 }
