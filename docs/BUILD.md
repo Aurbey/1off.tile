@@ -38,3 +38,16 @@ This is a local ad-hoc signed build, not a distribution artifact. The bundle ID 
 Quit other window managers before testing and open only the verified fork bundle. Grant scoped Accessibility access to NoiseOFF.tangle in System Settings if available. Do not disable macOS protections or grant blanket protection override to test it. If a global tiling conflict prompt appears, dismiss it without changing system settings.
 
 On a disposable window, test a shortcut, halves, thirds, quarters and snapping by dragging. Reopen the app to verify that a temporary setting survives launch, then revert it. Record the observed results separately from build and signature checks.
+
+## Release validation
+
+Use the same build command with `-configuration Release` and
+`-derivedDataPath "$PWD/.build/final-release"`. Verify
+`.build/final-release/Build/Products/Release/NoiseOFF.tangle.app`
+with `codesign --verify --deep --strict`. A local ad-hoc signature is
+suitable for this Mac's testing, not for distribution or notarization.
+
+Run the shared scheme's XCTest target with the same project and package
+cache, a separate local derived-data directory, and the `test` action.
+The tests write temporary preference values; do not run them alongside
+manual preference or window-placement measurements.

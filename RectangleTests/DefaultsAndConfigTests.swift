@@ -257,16 +257,26 @@ final class SettingsLabelLocalizationTests: XCTestCase {
 
 final class BundleIdentityTests: XCTestCase {
 
-    func testDebugBuildsUseTheirOwnBundleIdentifier() {
-        // Keeps a build from Xcode from sharing the installed app's
-        // Accessibility permission and preferences.
-        XCTAssertEqual(Bundle.main.bundleIdentifier, "com.knollsoft.Rectangle.debug")
+    func testAppUsesAnIndependentBundleIdentifier() {
+        // Keep preferences and Accessibility authorization separate from Rectangle.
+        XCTAssertEqual(Bundle.main.bundleIdentifier, "pro.1off.noiseoff.tangle")
     }
 
-    func testExportedConfigKeepsTheReleaseBundleIdentifier() throws {
+    func testExportedConfigUsesTheAppBundleIdentifier() throws {
         let json = try XCTUnwrap(Defaults.encoded())
         let config = try XCTUnwrap(Defaults.convert(jsonString: json))
-        XCTAssertEqual(config.bundleId, "com.knollsoft.Rectangle")
+        XCTAssertEqual(config.bundleId, "pro.1off.noiseoff.tangle")
+    }
+
+    func testOnlyTheForkURLSchemeIsRegistered() throws {
+        let urlTypes = try XCTUnwrap(Bundle.main.object(forInfoDictionaryKey: "CFBundleURLTypes") as? [[String: Any]])
+        XCTAssertEqual(urlTypes.flatMap { $0["CFBundleURLSchemes"] as? [String] ?? [] }, ["noiseoff-tangle"])
+    }
+
+    func testTheUpstreamUpdateFeedIsNotConfigured() {
+        for key in ["SUFeedURL", "SUPublicEDKey", "SUScheduledCheckInterval"] {
+            XCTAssertNil(Bundle.main.object(forInfoDictionaryKey: key), key)
+        }
     }
 }
 
