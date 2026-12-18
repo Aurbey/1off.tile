@@ -1,0 +1,40 @@
+name: NoiseOFF build and test
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    if: github.event_name != 'workflow_dispatch' || github.ref == 'refs/heads/main'
+    runs-on: xcode-27
+    timeout-minutes: 30
+    steps:
+      - name: Checkout
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+
+      - name: Test Debug
+        run: |
+          xcodebuild -project Rectangle.xcodeproj -scheme Rectangle \
+            -configuration Debug -destination 'platform=macOS,arch=arm64' \
+            -derivedDataPath "$RUNNER_TEMP/noiseoff-debug" \
+            -clonedSourcePackagesDirPath "$RUNNER_TEMP/noiseoff-packages" \
+            -parallel-testing-enabled NO test
+
+      - name: Build and verify Release DMG
+        run: |
+          xcodebuild -project Rectangle.xcodeproj -scheme Rectangle \
+            -configuration Release -destination 'generic/platform=macOS' \
+            -derivedDataPath "$RUNNER_TEMP/noiseoff-release" \
+            -clonedSourcePackagesDirPath "$RUNNER_TEMP/noiseoff-packages" build
+          scripts/package-dmg.sh \
+            "$RUNNER_TEMP/noiseoff-release/Build/Products/Release/NoiseOFF.tangle.app" \
+            "$RUNNER_TEMP/NoiseOFF.tangle.dmg"
