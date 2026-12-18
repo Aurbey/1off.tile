@@ -339,10 +339,6 @@ final class BehaviorSettingsViewModel {
         TodoManager.moveAllIfNeeded(false)
     }
     
-    func checkForUpdates() {
-        AppDelegate.instance.updaterController?.checkForUpdates(nil)
-    }
-    
     private func handleDoubleClickTitleBarToggle(_ enabled: Bool) {
         if enabled && !TitleBarManager.systemSettingDisabled {
             let openSettings = String(localized: "Open System Settings")
@@ -377,7 +373,7 @@ final class BehaviorSettingsViewModel {
         Notification.Name.windowSnapping.post(object: false)
         let savePanel = NSSavePanel()
         savePanel.allowedContentTypes = [.json]
-        savePanel.nameFieldStringValue = "RectangleConfig"
+        savePanel.nameFieldStringValue = "NoiseOFF.tangleConfig"
         
         if savePanel.runModal() == .OK, let url = savePanel.url {
             do {

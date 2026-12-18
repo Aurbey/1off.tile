@@ -47,7 +47,7 @@
                                             </connections>
                                         </menuItem>
                                         <menuItem isSeparatorItem="YES" id="kCx-OE-vgT"/>
-                                        <menuItem title="Quit Rectangle" keyEquivalent="q" id="4sb-4s-VLi">
+                                        <menuItem title="Quit NoiseOFF.tangle" keyEquivalent="q" id="4sb-4s-VLi">
                                             <connections>
                                                 <action selector="terminate:" target="Ady-hI-5gd" id="Te7-pn-YzF"/>
                                             </connections>
@@ -220,7 +220,6 @@
                         <outlet property="mainStatusMenu" destination="6wc-Rn-2EG" id="UWt-be-ZH1"/>
                         <outlet property="quitMenuItem" destination="A66-A4-cGD" id="Vul-Dd-RcH"/>
                         <outlet property="unauthorizedMenu" destination="HZt-qn-3MK" id="c4f-hw-GWr"/>
-                        <outlet property="updatesMenuItem" destination="HIK-3r-i7E" id="UGJ-IC-qKI"/>
                         <outlet property="viewLoggingMenuItem" destination="O8K-y6-bva" id="31H-se-kyh"/>
                     </connections>
                 </customObject>
@@ -253,13 +252,7 @@
                                 <action selector="viewLogging:" target="Voe-Tx-rLC" id="8cH-2P-yKC"/>
                             </connections>
                         </menuItem>
-                        <menuItem title="Check for Updates…" id="HIK-3r-i7E">
-                            <modifierMask key="keyEquivalentModifierMask"/>
-                            <connections>
-                                <action selector="checkForUpdates:" target="Voe-Tx-rLC" id="kWZ-ie-6y9"/>
-                            </connections>
-                        </menuItem>
-                        <menuItem title="Quit Rectangle" keyEquivalent="q" id="A66-A4-cGD">
+                        <menuItem title="Quit NoiseOFF.tangle" keyEquivalent="q" id="A66-A4-cGD">
                             <connections>
                                 <action selector="terminate:" target="hnw-xV-0zn" id="M1a-kx-BJY"/>
                             </connections>
@@ -284,7 +277,7 @@
                                 <action selector="orderFrontStandardAboutPanel:" target="hnw-xV-0zn" id="o6b-d0-Qt8"/>
                             </connections>
                         </menuItem>
-                        <menuItem title="Quit Rectangle" keyEquivalent="q" id="yvN-PE-bxn">
+                        <menuItem title="Quit NoiseOFF.tangle" keyEquivalent="q" id="yvN-PE-bxn">
                             <connections>
                                 <action selector="terminate:" target="hnw-xV-0zn" id="esy-Pm-oTg"/>
                             </connections>

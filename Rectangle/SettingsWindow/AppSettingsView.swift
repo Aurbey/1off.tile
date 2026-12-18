@@ -30,29 +30,20 @@ struct AppSettingsView: View {
 
     var body: some View {
         Form {
-            // MARK: - App & Updates
+            // MARK: - App
             Section {
                 Toggle("Launch on login", isOn: $viewModel.launchOnLogin)
                 Toggle("Hide menu bar icon", isOn: $viewModel.hideMenuBarIcon)
 
                 if viewModel.hideMenuBarIcon {
-                    Text("When the menu bar icon is hidden, relaunch Rectangle from Finder to open")
+                    Text("When the menu bar icon is hidden, relaunch NoiseOFF.tangle from Finder to open")
                         .font(.caption)
                         .foregroundColor(.secondary)
                 }
             }
             
             Section {
-                HStack {
-                    Button(viewModel.hasPendingUpdate ? "Update Available…" : "Check for Updates…") {
-                        viewModel.checkForUpdates()
-                    }
-                    Spacer()
-                    Text(viewModel.versionString)
-                        .foregroundColor(.secondary)
-                        .font(.callout)
-                }
-                Toggle("Check for updates automatically", isOn: $viewModel.checkForUpdatesAutomatically)
+                LabeledContent("Version", value: viewModel.versionString)
             }
 
             Section {

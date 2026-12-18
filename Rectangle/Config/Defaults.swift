@@ -82,7 +82,6 @@ class Defaults {
     static let blurMaterial = BlurMaterialPreference()
     static let blurAppearance = IntEnumDefault<BlurAppearance>(key: "blurAppearance", defaultValue: .system)
 
-    static let SUEnableAutomaticChecks = BoolDefault(key: "SUEnableAutomaticChecks")
     static let todo = OptionalBoolDefault(key: "todo")
     static let todoMode = BoolDefault(key: "todoMode")
     static let todoApplication = StringDefault(key: "todoApplication")
@@ -208,7 +207,6 @@ class Defaults {
         footprintBlur,
         blurMaterial,
         blurAppearance,
-        SUEnableAutomaticChecks,
         todo,
         todoMode,
         todoApplication,

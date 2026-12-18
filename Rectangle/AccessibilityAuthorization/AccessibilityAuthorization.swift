@@ -21,22 +21,10 @@ class AccessibilityAuthorization: ObservableObject {
     
     private func showWindow(completion: @escaping () -> Void) {
         if windowController == nil {
-            let window: NSWindow
-            if #available(macOS 27.3, *) {
-                let rootView = ProtectionOverrideView(manager: self)
-                let hostingController = NSHostingController(rootView: rootView)
-                hostingController.sizingOptions = [.minSize, .maxSize]
-                window = CustomAccessibilityWindow(
-                    contentViewController: hostingController,
-                    styleMask: [.titled, .closable, .resizable]
-                )
-                window.setContentSize(rootView.openingSize)
-            } else {
-                window = CustomAccessibilityWindow(
-                    contentViewController: NSHostingController(rootView: AccessibilityView(manager: self)),
-                    styleMask: [.titled, .closable, .fullSizeContentView]
-                )
-            }
+            let window = CustomAccessibilityWindow(
+                contentViewController: NSHostingController(rootView: AccessibilityView(manager: self)),
+                styleMask: [.titled, .closable, .fullSizeContentView]
+            )
 
             let wc = NSWindowController(window: window)
             self.windowController = wc

@@ -46,32 +46,8 @@ enum MacTilingDefaults: String {
         
         if isStandardTilingConflicting && !shouldSkipStandardCheck {
             resolveStandardTilingConflict()
-        } else if isTopTilingConflicting {
-            resolveTopTilingConflict()
         }
         Defaults.internalTilingNotified.enabled = true
-    }
-    
-    private static func resolveTopTilingConflict() {
-        Logger.log("Automatically disabling macOS top edge tiling to resolve conflict with macOS.")
-        
-        topTilingByEdgeDrag.disable()
-        
-        if !Defaults.internalTilingNotified.enabled {
-            // First time running Rectangle & only has drag to top enabled in macOS
-            let result = AlertUtil.twoButtonAlert(
-                question: String(localized: "Top screen edge tiling in macOS is now disabled"),
-                text: String(localized: "To adjust macOS tiling, go to System Settings → Desktop & Dock → Windows"),
-                cancelText: String(localized: "Open System Settings"))
-            if result == .alertSecondButtonReturn {
-                openSystemSettings()
-            }
-        }
-    }
-    
-    private static var isTopTilingConflicting: Bool {
-        guard #available(macOS 15.1, *) else { return false }
-        return topTilingByEdgeDrag.enabled && SnapAreaModel.instance.isTopConfigured
     }
     
     private static func resolveStandardTilingConflict() {

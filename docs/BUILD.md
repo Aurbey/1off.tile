@@ -19,6 +19,22 @@ The expected output is `.build/baseline/Build/Products/Debug/Rectangle.app`. Thi
 
 ## Build and verify the fork
 
-After the baseline builds, use product name `NoiseOFF.tangle` and bundle identifier `pro.1off.noiseoff.tangle` for the fork's Debug and Release configurations. Check the test host, signing, entitlements and login-item registration. Keep preferences separate and use a distinct URL scheme if URL commands are retained. Before launching, verify that the build cannot query or apply Rectangle's update feed and has a valid local signature.
+From the repository root, reuse the package cache under `.build/SourcePackages`. The app uses the `Rectangle` scheme and module internally, but its product name is `NoiseOFF.tangle`.
 
-Build into a separate derived-data directory such as `.build/tangle`. To test window management, temporarily quit other window managers and grant Accessibility only to the fork in System Settings. Verify launch, preferences, shortcuts, halves, thirds, quarters, drag snapping and preference persistence after restart. A successful build alone does not verify these behaviors. Do not modify the installed Rectangle or Rectangle Pro settings.
+```sh
+export DEVELOPER_DIR=/Applications/Xcode.app/Contents/Developer
+xcodebuild -project Rectangle.xcodeproj -scheme Rectangle -configuration Debug \
+  -destination 'platform=macOS,arch=arm64' -derivedDataPath "$PWD/.build/product" \
+  -clonedSourcePackagesDirPath "$PWD/.build/SourcePackages" -skipPackageUpdates build
+app="$PWD/.build/product/Build/Products/Debug/NoiseOFF.tangle.app"
+codesign --verify --deep --strict "$app"
+/usr/libexec/PlistBuddy -c 'Print CFBundleIdentifier' "$app/Contents/Info.plist"
+```
+
+This is a local ad-hoc signed build, not a distribution artifact. The bundle ID and settings domain are `pro.1off.noiseoff.tangle`; the URL scheme is `noiseoff-tangle`. The original Rectangle update channel and Sparkle integration are not present in the fork build. The checked-in MIT license and author notices apply unchanged.
+
+## Functional checks
+
+Quit other window managers before testing and open only the verified fork bundle. Grant scoped Accessibility access to NoiseOFF.tangle in System Settings if available. Do not disable macOS protections or grant blanket protection override to test it. If a global tiling conflict prompt appears, dismiss it without changing system settings.
+
+On a disposable window, test a shortcut, halves, thirds, quarters and snapping by dragging. Reopen the app to verify that a temporary setting survives launch, then revert it. Record the observed results separately from build and signature checks.
