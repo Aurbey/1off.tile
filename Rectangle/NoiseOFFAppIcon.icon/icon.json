@@ -1,0 +1,96 @@
+{
+  "fill": {
+    "solid": "extended-srgb:0.96078,0.96078,0.96471,1.00000"
+  },
+  "fill-specializations": [
+    {
+      "appearance": "dark",
+      "value": {
+        "solid": "extended-srgb:0.08235,0.08235,0.09020,1.00000"
+      }
+    },
+    {
+      "appearance": "tinted",
+      "value": "automatic"
+    }
+  ],
+  "groups": [
+    {
+      "name": "Windows",
+      "lighting": "individual",
+      "specular": "inside",
+      "shadow": {
+        "kind": "neutral",
+        "opacity": 0.12
+      },
+      "translucency": {
+        "enabled": false,
+        "value": 0
+      },
+      "layers": [
+        {
+          "name": "LeftWindow",
+          "image-name": "LeftWindow.svg",
+          "blend-mode": "normal",
+          "fill-specializations": [
+            {
+              "appearance": "dark",
+              "value": {
+                "solid": "extended-srgb:0.95686,0.95686,0.96078,1.00000"
+              }
+            },
+            {
+              "appearance": "tinted",
+              "value": "automatic"
+            }
+          ],
+          "glass": true
+        },
+        {
+          "name": "TopRightWindow",
+          "image-name": "TopRightWindow.svg",
+          "blend-mode": "normal",
+          "fill-specializations": [
+            {
+              "appearance": "dark",
+              "value": {
+                "solid": "extended-srgb:0.95686,0.95686,0.96078,1.00000"
+              }
+            },
+            {
+              "appearance": "tinted",
+              "value": "automatic"
+            }
+          ],
+          "glass": true
+        },
+        {
+          "name": "BottomRightWindow",
+          "image-name": "BottomRightWindow.svg",
+          "blend-mode": "normal",
+          "fill-specializations": [
+            {
+              "appearance": "dark",
+              "value": {
+                "solid": "extended-srgb:0.95686,0.95686,0.96078,1.00000"
+              }
+            },
+            {
+              "appearance": "tinted",
+              "value": "automatic"
+            }
+          ],
+          "glass": true
+        }
+      ]
+    }
+  ],
+  "supported-platforms": {
+    "squares": [
+      "macOS"
+    ]
+  },
+  "features": [
+    "specular-location"
+  ]
+}

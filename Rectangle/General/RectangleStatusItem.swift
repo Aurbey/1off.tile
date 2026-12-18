@@ -36,7 +36,11 @@ class RectangleStatusItem {
         added = true
         nsStatusItem = NSStatusBar.system.statusItem(withLength: NSStatusItem.variableLength)
         nsStatusItem?.menu = self.statusMenu
-        nsStatusItem?.button?.image = NSImage(named: "StatusTemplate")
+        if let image = NSImage(named: "MenuBarTemplate")?.copy() as? NSImage {
+            image.size = NSSize(width: 18, height: 18)
+            image.isTemplate = true
+            nsStatusItem?.button?.image = image
+        }
         nsStatusItem?.behavior = .removalAllowed
         isVisibleObserver = nsStatusItem?.observe(\.isVisible, options: [.old, .new]) { nsStatusItem, change in
             if change.oldValue == true && change.newValue == false {
